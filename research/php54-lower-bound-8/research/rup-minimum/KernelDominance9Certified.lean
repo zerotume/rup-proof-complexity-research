@@ -1,0 +1,18 @@
+import KernelDominance9Node4
+
+namespace RUPResearch.KernelDominance9
+
+open PEqualNP.ProofComplexity PEqualNP.Search PEqualNP.Outside.L_meta_9208
+
+open RUPResearch.KernelCertificate RUPResearch.KernelPool RUPResearch.KernelCoverage
+
+set_option maxRecDepth 4096
+
+set_option maxHeartbeats 2000000
+
+theorem php54_rob5_first : RobS (insert first (PHP 5 4)) 5 ∅ := by
+  simpa [a0] using r76
+
+#print axioms php54_rob5_first
+
+end RUPResearch.KernelDominance9

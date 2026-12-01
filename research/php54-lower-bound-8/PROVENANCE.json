@@ -1,0 +1,118 @@
+{
+  "release_date": "2026-11-29",
+  "repository": "https://github.com/open-goat/pequalnp-proofs",
+  "verified_local_HEAD": "da1ff5d95163b1aa9bf27e0706183b3b71cfefda",
+  "snapshot": "lower-bound-8-v2",
+  "snapshot_manifest_sha256": "0ae51263b37f0ed4117f66eb5e2b586c8000d1e5c1d4ecd3ed5cd6cb407acda5",
+  "audited_archive_zip_sha256": "fcc52eb53691e6fb89a5de253a06e28bc5c270272d7f46276e2e9249d3cd3f88",
+  "archive_identity_note": "Historical archive containing the milestone; not the new release ZIP.",
+  "repository_blob_comparisons": {
+    "lean/PEqualNP/Defs/ProofComplexity.lean": {
+      "git_blob_sha256": "c75fde5933550d478fe76a0e5d2153f886f1c919e2c2823b68a5426211797784",
+      "snapshot_sha256": "c34bb27efc2070d901635710ff9f567ac4d1b9adaef59fdae837ca2090a0d77a",
+      "identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    "lean/PEqualNP/Defs/SearchRUP.lean": {
+      "git_blob_sha256": "c522125ff2f8bbd9da3b3c88fa6dc6fca64c5174a12761b3d418e0f15a4186b6",
+      "snapshot_sha256": "54a02eb66dd69f6cd0f95a6ae4cbde4dd9d589523c7d09c3e8623466b9f423e5",
+      "identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    "lean/lean-toolchain": {
+      "git_blob_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "snapshot_sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96",
+      "identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    "lean/lakefile.toml": {
+      "git_blob_sha256": "ee756ab61cf24d2fd5f561d89080cf162e34f35b06d9b6101bc680ef1619a7bf",
+      "snapshot_sha256": "594219fc06025934d5c6240f64b30f38d2283c3f147c4d70ef6da6eded80b6e4",
+      "identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    "lean/lake-manifest.json": {
+      "git_blob_sha256": "d0af863cde532caaef1b1bee0d63ec47100208e33e488309cb80abc88b8f1509",
+      "snapshot_sha256": "bc7a27b5c4e72a49aecef0b7fb70ba089ec0646745b7b0560033c0dae1004365",
+      "identical": false,
+      "equal_after_CRLF_to_LF": true
+    }
+  },
+  "dependencies": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+    }
+  ],
+  "source_set_sha256": "0d163320e1e052b873f1154abc7e2835eddbadb03bc21674f5fbe86a593bd326",
+  "source_identity_algorithm": "SHA256 of sorted UTF-8 lines: lowercase SHA256, two spaces, POSIX relative path, LF.",
+  "build_inputs": "245 Lean sources and three project configuration files unchanged; new build driver and documentation.",
+  "publication_metadata": {
+    "title": "A Lean-Certified Lower Bound of Eight for Minimum-Length RUP Refutations of PHP(5,4)",
+    "author": "Mizuho T.",
+    "affiliation": "Independent Researcher",
+    "status": "citation-revised draft; human and follow-up review pending",
+    "revision_date": "2026-11-29"
+  },
+  "documentation_revision": {
+    "previous_public_zip_sha256": "24126b26b2dec41b90b4db786dfbaa5711e60b651dc2e9958fe5eedf26c2dad2",
+    "mathematical_sources_changed": false,
+    "attribution_correction": "ATTRIBUTION_CORRECTION.md",
+    "first_clause_strategy": {
+      "source": "L_meta_9208",
+      "contributor": "maximedelboo",
+      "pr": "https://github.com/open-goat/pequalnp-proofs/pull/14596"
+    },
+    "prior_lower_seven": {
+      "source": "L_meta_9237",
+      "contributor": "Zamua",
+      "pr": "https://github.com/open-goat/pequalnp-proofs/pull/13726"
+    },
+    "formal_upper_24": {
+      "source": "L_meta_9250",
+      "contributor": "MrMaleficus",
+      "pr": "https://github.com/open-goat/pequalnp-proofs/pull/13389"
+    }
+  }
+}
