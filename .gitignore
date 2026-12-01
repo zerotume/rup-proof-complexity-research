@@ -1,0 +1,19 @@
+# Defense in depth; an explicit allowlist is required before any future commit.
+.lake/
+build/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.xdv
+*.synctex.gz
+*.pdf
+*.zip
+.env
+private/
+staging/
+release-assets/
+archives/

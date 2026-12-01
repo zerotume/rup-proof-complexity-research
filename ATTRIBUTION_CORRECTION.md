@@ -1,0 +1,37 @@
+# Attribution correction — 2026-11-29
+
+This correction accompanies **A Lean-Certified Lower Bound of Eight for Minimum-Length RUP Refutations of PHP(5,4)**, by **Mizuho T., Independent Researcher**. It corrects publication documentation, not the mathematical theorem. All 245 audited Lean sources, including their comments, remain byte-identical.
+
+The earlier contribution table assigned the “first-clause robustness argument and numerical strategy” to Codex. That attribution was incorrect. Claude’s earlier contribution-provenance assessment also made this error. The subsequent citation audit identified the prior argument in maximedelboo’s `L_meta_9208`, [PR #14596](https://github.com/open-goat/pequalnp-proofs/pull/14596).
+
+The [source at the audited checkout](https://github.com/open-goat/pequalnp-proofs/blob/da1ff5d95163b1aa9bf27e0706183b3b71cfefda/lean/PEqualNP/Outside/L_meta_9208.lean) already contains the robustness recurrence and soundness, robustness after every first learned clause for PHP(4,3), complete inclusion-minimal first-clause coverage, subclause domination, symmetry representatives and transport, and truncation at the first empty clause. Relevant declarations include `L1_complete`, `dom1`, `Pm_transport`, `Pm_of_rob`, `main3`, `extract` and `finish`. This establishes repository precedence; it does not establish the ultimate literature origin of the strategy.
+
+The local achievement is the application and adaptation to PHP(5,4) at depth five: eleven classes, the 5,378-node semantic coverage certificate, nine concrete learned-clause robustness certificates, robustness-level preservation lemmas, shared witnesses and certificate engineering, and the unconditional theorem excluding refutations of length at most seven. Codex implemented these local developments. Claude contributed a generic-over-formulas mechanization of the inherited reduction at depth five and separate audit activity. Neither assistant nor the current human researcher is credited with originating the inherited strategy.
+
+Zamua’s [PR #13726](https://github.com/open-goat/pequalnp-proofs/pull/13726), `L_meta_9237`, established the earlier lower bound seven using twenty placement restrictions and projection to PHP(4,3). The present base-depth-five argument rederives that numerical bound by another route. The twenty-placement family is inherited. The human-reported proposals about overlapping restrictions, alternative families, complete restricted state spaces, DP integration and robustness dominance are retained as proposals building on existing mathematics.
+
+MrMaleficus’s [PR #13389](https://github.com/open-goat/pequalnp-proofs/pull/13389), `L_meta_9250`, exports the existence of a refutation of length at most 24. Inspection of `p0 = [c0]` through `p19 = c19 :: p18` shows twenty entries, with `c19` empty. The revised note distinguishes that witness from the theorem’s stated bound and retains the conservative interval 8–24. No upper-bound source was changed or recompiled for this revision.
+
+The earlier correction concerning `rob_learn` also remains valid: it is a local addition after the verbatim inherited generic section, not an original named lemma of `L_meta_9208`. The expanded `SourceRobustness` file retains the inherited namespace for local additions; this does not confer upstream authorship. Historical source comments and both sets of audit records were preserved, rather than silently corrected.
+
+The full proof was rebuilt in a separate AI-assisted audit environment. Claude also participated in mechanization, and some earlier repository submissions disclose Claude Code assistance. There is no evidence of shared sessions between those contributors and this project. The earlier audit’s provenance error and its later correction limit any unqualified claim of audit independence. Neither audit is independent human academic peer review. Human-directed review and revision requests are established; complete final manuscript approval remains pending. AI assistance included mathematical reasoning, code, formalization, exposition and auditing. AI systems are not human authors.
+
+The revision updates the abstract, related work, proof explanation, contribution mapping, audit summary, Discussion and proposed DOI metadata. It cites published versions where verified, distinguishes metadata/abstract checks from examined text, and describes literature parallels as structural analogies. It makes no academic-novelty claim.
+
+## Questions still unresolved
+
+- **U1:** What is the exact relationship between `RobS`, its RUP learning-step soundness, and existing depth, generalized-propagation or oracle-relativized hardness results? The cited analogies do not prove equivalence or priority; inaccessible original Kullmann texts were not represented as read.
+- **U2:** Are exact small-PHP RUP minima already known under these or other counting conventions? Failure to find them is not novelty evidence.
+- **U3:** What informed `L_meta_9208` beyond its public file and PR? The literature origin and the contributor’s derivation process remain unknown.
+- **U4:** Is exhaustive first-step analysis with symmetry reduction an already named proof-length lower-bound method? Related search techniques do not settle that historical question.
+- **U5:** Did Claude’s `AuditGlue` design directly draw on `L_meta_9208`? Available records do not establish that process. The mathematical argument is credited as inherited regardless.
+
+Correcting the manuscript does not resolve these questions. The revised package awaits human and bounded follow-up review; it has not been published or submitted to PequalNP.
+
+## Follow-up correction — 2026-11-30 (M1–M4)
+
+Claude’s bounded remediation review closed the original B1 finding and issued Verdict B, accepted subject to minor corrections. It also identified a new attribution error introduced by the citation revision: the note and guide incorrectly described the project’s length-20 witness as separate from the twenty-entry witness in `L_meta_9250`. That distinction was unsupported and is now corrected. The pre-correction release and review reports are preserved as historical evidence.
+
+The research records (`ANALYSIS.md`, `LITERATURE_AND_PRIOR_ART.md`, `RESEARCH_STATUS.md`) identify `L_meta_9250` as the witness source, and `audit.py` explicitly reads its clause declarations before rechecking them. Construction and existing Lean verification belong to MrMaleficus, [PR #13389](https://github.com/open-goat/pequalnp-proofs/pull/13389). This project extracted and Python-rechecked that same witness. Independent verification is not independent discovery. The twenty-entry `p19`, its `d19 : IsRUPRun` proof, and the exported bound 24 are distinct facts. This release adds no length-20 theorem and retains 8 ≤ L* ≤ 24.
+
+The remaining edits qualify prominent rebuild-independence wording, replace KD08’s broken links with its accessible AAAI proceedings PDF, and credit [R9208]’s strategy explicitly in the Introduction. Minor wording corrections clarify the nine-round game in `L_meta_9469`, the R9208 reference title, restriction-related human proposals and the DOI component list. These are documentation changes; all 245 Lean sources remain unchanged. U1–U5 and final human manuscript approval remain pending. The follow-up review’s verdict describes the pre-patch documents; no new external-review acceptance is claimed for this patch.
