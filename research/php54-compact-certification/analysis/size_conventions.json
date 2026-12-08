@@ -1,0 +1,124 @@
+{
+ "conventions": "physical       file size on disk as distributed (some sources use CRLF line endings);\n  LF-normalised  the same text with every CRLF replaced by LF.\n  (Not computed here: the numeric-encoding length of the coverage certificate, 74,458 decimal digits =\n  60,313 record digits + 14,145 table digits, excluding punctuation, verifier, symmetry tables and\n  source scaffolding; and the historical comment-stripped count 80,624 B, whose exact procedure was not\n  re-established.)\nComparison scopes:\n  robustness, old   the ten generated v1.0.0 families KernelBase*, KernelLearned1*, KernelDominance{2..9}*\n                    (strategy DAG node proofs and witness data; the inherited robustness theory is NOT included);\n  robustness, new   (a) PHP-specific sources PHPFast, PHPCat, PHPBase, PHPCatMain, and\n                    (b) the same plus the generic theory and mask layer RobDefs, RCores, MaskGeneric, MaskCores;\n  coverage, old     the v1.0.0 family KernelCoverage* (per-node Lean terms; no generic checker existed);\n  coverage, new     CovGeneric (verifier) + CovPHP (instance obligations) + CovMain (generated certificate);\n  integrated        the earlier conservative single-file consolidation (not distributed; optional input\n                    RUP_CONSOLIDATION_FILE) and submission/L_pcx_726.lean.",
+ "old_families": {
+  "KernelBase": {
+   "files": 19,
+   "physical_bytes": 221214,
+   "lf_normalised_bytes": 218815
+  },
+  "KernelLearned1": {
+   "files": 20,
+   "physical_bytes": 560827,
+   "lf_normalised_bytes": 556191
+  },
+  "KernelDominance2": {
+   "files": 11,
+   "physical_bytes": 984007,
+   "lf_normalised_bytes": 976683
+  },
+  "KernelDominance3": {
+   "files": 9,
+   "physical_bytes": 780653,
+   "lf_normalised_bytes": 774957
+  },
+  "KernelDominance4": {
+   "files": 7,
+   "physical_bytes": 531075,
+   "lf_normalised_bytes": 527037
+  },
+  "KernelDominance5": {
+   "files": 6,
+   "physical_bytes": 460218,
+   "lf_normalised_bytes": 456605
+  },
+  "KernelDominance6": {
+   "files": 43,
+   "physical_bytes": 4066223,
+   "lf_normalised_bytes": 4036293
+  },
+  "KernelDominance7": {
+   "files": 35,
+   "physical_bytes": 3439597,
+   "lf_normalised_bytes": 3414764
+  },
+  "KernelDominance8": {
+   "files": 17,
+   "physical_bytes": 1707518,
+   "lf_normalised_bytes": 1695262
+  },
+  "KernelDominance9": {
+   "files": 7,
+   "physical_bytes": 596065,
+   "lf_normalised_bytes": 591655
+  },
+  "KernelCoverage": {
+   "files": 45,
+   "physical_bytes": 2988113,
+   "lf_normalised_bytes": 2936990
+  }
+ },
+ "old_robustness": {
+  "files": 174,
+  "physical_bytes": 13347397,
+  "lf_normalised_bytes": 13248262
+ },
+ "old_coverage": {
+  "files": 45,
+  "physical_bytes": 2988113,
+  "lf_normalised_bytes": 2936990
+ },
+ "new": {
+  "php_robustness": {
+   "files": 4,
+   "physical_bytes": 52561,
+   "lf_normalised_bytes": 51463
+  },
+  "generic_robustness_theory_and_masks": {
+   "files": 4,
+   "physical_bytes": 36989,
+   "lf_normalised_bytes": 36915
+  },
+  "coverage_verifier_instance_certificate": {
+   "files": 3,
+   "physical_bytes": 131172,
+   "lf_normalised_bytes": 130281
+  },
+  "coverage_generated_certificate_only": {
+   "files": 1,
+   "physical_bytes": 88957,
+   "lf_normalised_bytes": 88066
+  },
+  "robustness_php_plus_generic": {
+   "files": 8,
+   "physical_bytes": 89550,
+   "lf_normalised_bytes": 88378
+  }
+ },
+ "submission": {
+  "files": 1,
+  "physical_bytes": 240440,
+  "lf_normalised_bytes": 240440
+ },
+ "earlier_consolidation": {
+  "files": 1,
+  "physical_bytes": 19028844,
+  "lf_normalised_bytes": 19028844
+ },
+ "ratios": {
+  "physical_bytes": {
+   "robustness_old_vs_php_specific": 253.94,
+   "robustness_old_vs_php_plus_generic": 149.05,
+   "coverage_old_vs_verifier_instance_certificate": 22.78,
+   "coverage_old_vs_generated_certificate_only": 33.59,
+   "integrated_consolidation_vs_submission": 79.14
+  },
+  "lf_normalised_bytes": {
+   "robustness_old_vs_php_specific": 257.43,
+   "robustness_old_vs_php_plus_generic": 149.9,
+   "coverage_old_vs_verifier_instance_certificate": 22.54,
+   "coverage_old_vs_generated_certificate_only": 33.35,
+   "integrated_consolidation_vs_submission": 79.14
+  }
+ },
+ "note": "Ratios compare source text, not proof length in any proof system. The new robustness scope (b) includes the generic theory, which the old families do not; the old families rely on inherited theory that is excluded from both sides. The historical comment-stripped count 80,624 B of the new robustness sources is not used in any ratio here."
+}

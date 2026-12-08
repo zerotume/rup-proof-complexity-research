@@ -1,0 +1,13 @@
+{
+ "export_exit": 0,
+ "export_seconds": 4.6,
+ "export_bytes": 17924608,
+ "export_sha256": "856146bac8085a2f75fcc1e8e1e4526e4359b844936eb1ddaca90bb35398ea7e",
+ "audit_export_sha256": "856146bac8085a2f75fcc1e8e1e4526e4359b844936eb1ddaca90bb35398ea7e",
+ "identical_to_audit_export": true,
+ "nanoda_exit": 0,
+ "nanoda_seconds": 1.24,
+ "nanoda_stderr": "",
+ "nanoda_note": "rerun with pp_to_stdout=true (as in the audit); first run with pp_to_stdout=false printed \"1 pretty printer errors: Unable to print axioms\" but no typechecker errors",
+ "nanoda_final_line": "Checked 4585 declarations with no errors"
+}

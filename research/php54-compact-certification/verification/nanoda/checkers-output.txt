@@ -1,0 +1,71 @@
+theorem PEqualNP.Outside.L_pcx_726.stepU_sound :
+  forall {W : Type 0} [inst._@.CovGeneric.3938211325._hygCtx._hyg.3 : DecidableEq W]
+    {sp : PEqualNP.Outside.L_pcx_726.CovSpec} {G Cat : Set (PEqualNP.ProofComplexity.Clause W)} {iv : W → Nat}
+    {L0 : List W} (ok : PEqualNP.Outside.L_pcx_726.CovOK sp G Cat iv L0) {X : Set (PEqualNP.ProofComplexity.Literal W)}
+    {t : Nat} {U U' : Prod Nat Nat},
+  Eq (PEqualNP.Outside.L_pcx_726.CovSpec.stepU sp t U) (Option.some U') → (forall (x :
+        PEqualNP.ProofComplexity.Literal W),
+    Membership.mem (PEqualNP.Outside.L_pcx_726.denP iv U) x → PEqualNP.Search.UPForces G X x) →
+  (forall (x : PEqualNP.ProofComplexity.Literal W),
+  Membership.mem (PEqualNP.Outside.L_pcx_726.denP iv U') x → PEqualNP.Search.UPForces G X x) :=
+  _
+
+theorem PEqualNP.Outside.L_pcx_726.runTr_sound :
+  forall {W : Type 0} [inst._@.CovGeneric.3030192244._hygCtx._hyg.3 : DecidableEq W]
+    {sp : PEqualNP.Outside.L_pcx_726.CovSpec} {G Cat : Set (PEqualNP.ProofComplexity.Clause W)} {iv : W → Nat}
+    {L0 : List W} (ok : PEqualNP.Outside.L_pcx_726.CovOK sp G Cat iv L0) {X : Set (PEqualNP.ProofComplexity.Literal W)}
+    (f x : Nat) (U U' : Prod Nat Nat),
+  Eq (PEqualNP.Outside.L_pcx_726.CovSpec.runTr sp f x U) (Option.some U') → (forall (x :
+        PEqualNP.ProofComplexity.Literal W),
+    Membership.mem (PEqualNP.Outside.L_pcx_726.denP iv U) x → PEqualNP.Search.UPForces G X x) →
+  (forall (y : PEqualNP.ProofComplexity.Literal W),
+  Membership.mem (PEqualNP.Outside.L_pcx_726.denP iv U') y → PEqualNP.Search.UPForces G X y) :=
+  _
+
+theorem PEqualNP.Outside.L_pcx_726.chk_sound :
+  forall {W : Type 0} [inst._@.CovGeneric.3998050363._hygCtx._hyg.3 : DecidableEq W]
+    {sp : PEqualNP.Outside.L_pcx_726.CovSpec} {G Cat : Set (PEqualNP.ProofComplexity.Clause W)} {iv : W → Nat}
+    {L0 : List W},
+  PEqualNP.Outside.L_pcx_726.CovOK sp G Cat iv L0 → (forall {j : Nat}
+    (htbl : PEqualNP.Outside.L_pcx_726.TblOK sp G Cat iv L0 j) (f : Nat) (s : Prod Nat (Prod Nat Nat))
+    (rs rs' : List Nat),
+  Eq (PEqualNP.Outside.L_pcx_726.CovSpec.chk sp f j s rs) (Option.some rs') → PEqualNP.Outside.L_pcx_726.SemS G Cat iv
+    L0 s) :=
+  _
+
+theorem PEqualNP.Outside.L_pcx_726.seg_sound :
+  forall {W : Type 0} [inst._@.CovGeneric.3878051854._hygCtx._hyg.3 : DecidableEq W]
+    {sp : PEqualNP.Outside.L_pcx_726.CovSpec} {G Cat : Set (PEqualNP.ProofComplexity.Clause W)} {iv : W → Nat}
+    {L0 : List W},
+  PEqualNP.Outside.L_pcx_726.CovOK sp G Cat iv L0 → (forall (F c j : Nat) (rs : List Nat),
+  PEqualNP.Outside.L_pcx_726.TblOK sp G Cat iv L0 j → Eq (PEqualNP.Outside.L_pcx_726.CovSpec.chkSeg sp F c j rs)
+      Bool.true →
+  PEqualNP.Outside.L_pcx_726.TblOK sp G Cat iv L0 (HAdd.hAdd j c)) :=
+  _
+
+theorem PEqualNP.Outside.L_pcx_726.cov_catalog :
+  forall {W : Type 0} [inst._@.CovGeneric.542430332._hygCtx._hyg.3 : DecidableEq W]
+    {sp : PEqualNP.Outside.L_pcx_726.CovSpec} {G Cat : Set (PEqualNP.ProofComplexity.Clause W)} {iv : W → Nat}
+    {L0 : List W} [inst._@.CovGeneric.542430332._hygCtx._hyg.24 : Fintype W]
+    (ok : PEqualNP.Outside.L_pcx_726.CovOK sp G Cat iv L0) {j jr kr : Nat},
+  PEqualNP.Outside.L_pcx_726.TblOK sp G Cat iv L0 j → LT.lt jr j → Eq
+      (PEqualNP.Outside.L_pcx_726.CovSpec.lookT sp jr) (Option.some kr) →
+  Eq (PEqualNP.Outside.L_pcx_726.unpack (PEqualNP.Outside.L_pcx_726.CovSpec.n sp) kr)
+      (Prod.mk (OfNat.ofNat 0)
+        (Prod.mk (OfNat.ofNat 0)
+          (HSub.hSub (Nat.shiftLeft (OfNat.ofNat 1) (PEqualNP.Outside.L_pcx_726.CovSpec.n sp)) (OfNat.ofNat 1)))) →
+  (forall (C : PEqualNP.ProofComplexity.Clause W),
+  PEqualNP.Search.IsRUP G C → Not
+      (Exists
+        (fun (l : PEqualNP.ProofComplexity.Literal W) =>
+        And (Membership.mem C l) (Membership.mem C (PEqualNP.Search.negLit l)))) →
+  Exists (fun (M : PEqualNP.ProofComplexity.Clause W) => And (Membership.mem Cat M) (LE.le M C))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 4612 declarations with no errors

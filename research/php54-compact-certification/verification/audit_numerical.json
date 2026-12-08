@@ -1,0 +1,70 @@
+{
+ "small_W1_nonRUP_cases": 448,
+ "small_R0_cases": 24576,
+ "formulas": 512,
+ "non_tautology_negative_control": true,
+ "base_sets": 21700,
+ "base_direct": 85,
+ "base_unexcused_conflicts": 0,
+ "cores_by_size": {
+  "base": {},
+  "L1": {},
+  "D2": {},
+  "D3": {},
+  "D4": {},
+  "D5": {},
+  "D6": {
+   "4": 1,
+   "5": 24
+  },
+  "D7": {
+   "4": 1,
+   "5": 24
+  },
+  "D8": {
+   "5": 16
+  },
+  "D9": {
+   "5": 6
+  }
+ },
+ "cores_total": 72,
+ "escape_enumerations": 358,
+ "escape_logical_leaves": 510,
+ "DAG_nodes": 5378,
+ "DAG_kinds": {
+  "leaf": 285,
+  "subhit": 1873,
+  "redundant": 809,
+  "split": 2411
+ },
+ "record_digits": 60313,
+ "table_digits": 14145,
+ "total_data_digits": 74458,
+ "component_bytes": {
+  "generic_robustness": 36989,
+  "php_robustness": 52561,
+  "coverage": 131172
+ },
+ "component_files": {
+  "generic_robustness": [
+   "lean/theory/RobDefs.lean",
+   "lean/theory/RCores.lean",
+   "lean/tools/MaskGeneric.lean",
+   "lean/tools/MaskCores.lean"
+  ],
+  "php_robustness": [
+   "lean/php54/PHPFast.lean",
+   "lean/php54/PHPCat.lean",
+   "lean/php54/PHPBase.lean",
+   "lean/php54/PHPCatMain.lean"
+  ],
+  "coverage": [
+   "lean/tools/CovGeneric.lean",
+   "lean/php54/CovPHP.lean",
+   "lean/php54/CovMain.lean"
+  ]
+ },
+ "seconds": 2.0793388999882154,
+ "classification": "Independent finite computation, not a Lean proof of R0/W1 or infinite generalization"
+}

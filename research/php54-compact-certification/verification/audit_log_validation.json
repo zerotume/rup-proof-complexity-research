@@ -1,0 +1,851 @@
+{
+ "axiom_reports": 108,
+ "modules": [
+  {
+   "module": "SourceRobustness",
+   "expected_axiom_reports": [
+    "PEqualNP.Outside.L_meta_9208.robS_sound",
+    "PEqualNP.Outside.L_meta_9208.rob_formula_dom",
+    "PEqualNP.Outside.L_meta_9208.rob_add_taut",
+    "PEqualNP.Outside.L_meta_9208.no_short_completion",
+    "PEqualNP.Outside.L_meta_9208.rob_learn",
+    "PEqualNP.Outside.L_meta_9208.rup_delete_redundant",
+    "PEqualNP.Outside.L_meta_9208.rob_of_dag",
+    "PEqualNP.Outside.L_meta_9208.rup_remove_taut",
+    "PEqualNP.Outside.L_meta_9208.php_delete_occupied_blocker",
+    "PEqualNP.Outside.L_meta_9208.php_one_free_hole_conflict",
+    "PEqualNP.Outside.L_meta_9208.Renaming.rob",
+    "PEqualNP.Outside.L_meta_9208.Renaming.rob_php_insert"
+   ],
+   "actual_axiom_reports": [
+    [
+     "PEqualNP.Outside.L_meta_9208.robS_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_meta_9208.rob_formula_dom",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_meta_9208.rob_add_taut",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_meta_9208.no_short_completion",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_meta_9208.rob_learn",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_meta_9208.rup_delete_redundant",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_meta_9208.rob_of_dag",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_meta_9208.rup_remove_taut",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_meta_9208.php_delete_occupied_blocker",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_meta_9208.php_one_free_hole_conflict",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_meta_9208.Renaming.rob",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_meta_9208.Renaming.rob_php_insert",
+     "propext, Classical.choice, Quot.sound"
+    ]
+   ]
+  },
+  {
+   "module": "StateModel",
+   "expected_axiom_reports": [
+    "RUPResearch.bounded_refutation_iff_path",
+    "RUPResearch.rup_mono",
+    "RUPResearch.fresh_step_increases_card",
+    "RUPResearch.continuation_mono",
+    "RUPResearch.empty_not_rup_without_units",
+    "RUPResearch.not_rup_of_closed",
+    "RUPResearch.run_of_subsumes",
+    "RUPResearch.Restriction.rup_project",
+    "RUPResearch.Restriction.path_project",
+    "RUPResearch.Restriction.lower_bound_lift",
+    "RUPResearch.Restriction.path_accounting",
+    "RUPResearch.Restriction.prefix_dynamic_accounting",
+    "RUPResearch.Restriction.fixed_weight_bound",
+    "RUPResearch.VariableMap.rup_map",
+    "RUPResearch.VariableMap.restriction_lower_bound",
+    "RUPResearch.Potential.partition_admissible",
+    "RUPResearch.DynamicProgramming.within_succ",
+    "RUPResearch.Compatibility.common_origin_iff",
+    "RUPResearch.Restriction.some_idle",
+    "RUPResearch.Restriction.idle_cost_budget",
+    "RUPResearch.Potential.covering_restriction_bound",
+    "RUPResearch.Guard.run_transport",
+    "RUPResearch.Potential.fixed_weight_obstruction",
+    "RUPResearch.Restriction.candidate_restriction_iff",
+    "RUPResearch.Restriction.conflict_unproject"
+   ],
+   "actual_axiom_reports": [
+    [
+     "RUPResearch.bounded_refutation_iff_path",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.rup_mono",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.fresh_step_increases_card",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.continuation_mono",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.empty_not_rup_without_units",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.not_rup_of_closed",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.run_of_subsumes",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Restriction.rup_project",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Restriction.path_project",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Restriction.lower_bound_lift",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Restriction.path_accounting",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Restriction.prefix_dynamic_accounting",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Restriction.fixed_weight_bound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.VariableMap.rup_map",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.VariableMap.restriction_lower_bound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Potential.partition_admissible",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.DynamicProgramming.within_succ",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Compatibility.common_origin_iff",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Restriction.some_idle",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Restriction.idle_cost_budget",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Potential.covering_restriction_bound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Guard.run_transport",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Potential.fixed_weight_obstruction",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Restriction.candidate_restriction_iff",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.Restriction.conflict_unproject",
+     "propext, Classical.choice, Quot.sound"
+    ]
+   ]
+  },
+  {
+   "module": "CatalogCoverage",
+   "expected_axiom_reports": [
+    "RUPResearch.CatalogCoverage.prefix_independent",
+    "RUPResearch.CatalogCoverage.catalog_cover"
+   ],
+   "actual_axiom_reports": [
+    [
+     "RUPResearch.CatalogCoverage.prefix_independent",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.CatalogCoverage.catalog_cover",
+     "propext, Classical.choice, Quot.sound"
+    ]
+   ]
+  },
+  {
+   "module": "CatalogRenaming",
+   "expected_axiom_reports": [
+    "RUPResearch.CatalogCoverage.minimal_rename"
+   ],
+   "actual_axiom_reports": [
+    [
+     "RUPResearch.CatalogCoverage.minimal_rename",
+     "propext, Classical.choice, Quot.sound"
+    ]
+   ]
+  },
+  {
+   "module": "CoverageSemantics",
+   "expected_axiom_reports": [
+    "RUPResearch.CatalogCoverage.sem_rename",
+    "RUPResearch.CatalogCoverage.semantic_catalog_cover"
+   ],
+   "actual_axiom_reports": [
+    [
+     "RUPResearch.CatalogCoverage.sem_rename",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.CatalogCoverage.semantic_catalog_cover",
+     "propext, Classical.choice, Quot.sound"
+    ]
+   ]
+  },
+  {
+   "module": "OrbitCatalog",
+   "expected_axiom_reports": [
+    "RUPResearch.CatalogCoverage.orbit_rob",
+    "RUPResearch.CatalogCoverage.sem_grid_rename"
+   ],
+   "actual_axiom_reports": [
+    [
+     "RUPResearch.CatalogCoverage.orbit_rob",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "RUPResearch.CatalogCoverage.sem_grid_rename",
+     "propext, Classical.choice, Quot.sound"
+    ]
+   ]
+  },
+  {
+   "module": "AuditReduction",
+   "expected_axiom_reports": [
+    "AuditGlue.section_B",
+    "AuditGlue.section_E",
+    "AuditGlue.php54_ge8_conditional",
+    "AuditGlue.base_gives_7"
+   ],
+   "actual_axiom_reports": [
+    [
+     "AuditGlue.section_B",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "AuditGlue.section_E",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "AuditGlue.php54_ge8_conditional",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "AuditGlue.base_gives_7",
+     "propext, Classical.choice, Quot.sound"
+    ]
+   ]
+  },
+  {
+   "module": "RobDefs",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "RCores",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "MaskGeneric",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "MaskCores",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "CovGeneric",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "PHPFast",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "PHPCat",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "PHPBase",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "PHPCatMain",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "CovPHP",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "CovMain",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "Final",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": []
+  },
+  {
+   "module": "AuditBase",
+   "expected_axiom_reports": [
+    "php54_rob5_base_compact",
+    "rob0F_sound",
+    "coll_good",
+    "covered_of_enum",
+    "clauseP_sound"
+   ],
+   "actual_axiom_reports": [
+    [
+     "PEqualNP.Outside.L_pcx_726.php54_rob5_base_compact",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob0F_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.coll_good",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.covered_of_enum",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.clauseP_sound",
+     "propext, Classical.choice, Quot.sound"
+    ]
+   ]
+  },
+  {
+   "module": "AuditCat",
+   "expected_axiom_reports": [
+    "remaining_roots_compact",
+    "learned_first_compact",
+    "rob5_L1",
+    "rob5_D6",
+    "rob5_D7",
+    "rob5_cat",
+    "main_of_covered",
+    "esc_of_covered",
+    "escAll_sound",
+    "denP_masks"
+   ],
+   "actual_axiom_reports": [
+    [
+     "PEqualNP.Outside.L_pcx_726.remaining_roots_compact",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.learned_first_compact",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob5_L1",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob5_D6",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob5_D7",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob5_cat",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.main_of_covered",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.esc_of_covered",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.escAll_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.denP_masks",
+     "propext, Classical.choice, Quot.sound"
+    ]
+   ]
+  },
+  {
+   "module": "AuditCov",
+   "expected_axiom_reports": [
+    "php54_catalog_cover_compact",
+    "reps_split",
+    "seg_sound",
+    "chk_sound",
+    "cov_root",
+    "cov_catalog",
+    "ok54",
+    "sem_sub",
+    "not_rup_of_rob0",
+    "denP_swap",
+    "pm_iv",
+    "covT10"
+   ],
+   "actual_axiom_reports": [
+    [
+     "PEqualNP.Outside.L_pcx_726.php54_catalog_cover_compact",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.reps_split",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.seg_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.chk_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.cov_root",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.cov_catalog",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.ok54",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.sem_sub",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.not_rup_of_rob0",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.denP_swap",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.pm_iv",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.covT10",
+     "propext, Classical.choice, Quot.sound"
+    ]
+   ]
+  },
+  {
+   "module": "AuditLibrary",
+   "expected_axiom_reports": [
+    "rob_of_defaults",
+    "rob_forced",
+    "forced_of_direct",
+    "rob_defaults_direct",
+    "rob_cores",
+    "rob_cores_root",
+    "clauseP_sound",
+    "rob0_of_goods",
+    "falsB_sound",
+    "covered_cons",
+    "covered_of_enum",
+    "main_of_covered",
+    "esc_of_covered",
+    "escAll_sound",
+    "sem_sub",
+    "stepU_sound",
+    "runTr_sound",
+    "chk_sound",
+    "seg_sound",
+    "cov_root",
+    "cov_catalog",
+    "rob0F_sound",
+    "coll_good",
+    "rob5_cat",
+    "ok54",
+    "php54_rob5_base_compact",
+    "learned_first_compact",
+    "remaining_roots_compact",
+    "php54_catalog_cover_compact",
+    "robS_iff",
+    "reps_split",
+    "php54_ge8_compact",
+    "PEqualNP.Outside.L_pcx_726"
+   ],
+   "actual_axiom_reports": [
+    [
+     "PEqualNP.Outside.L_pcx_726.rob_of_defaults",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob_forced",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.forced_of_direct",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob_defaults_direct",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob_cores",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob_cores_root",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.clauseP_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob0_of_goods",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.falsB_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.covered_cons",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.covered_of_enum",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.main_of_covered",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.esc_of_covered",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.escAll_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.sem_sub",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.stepU_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.runTr_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.chk_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.seg_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.cov_root",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.cov_catalog",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob0F_sound",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.coll_good",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.rob5_cat",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.ok54",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.php54_rob5_base_compact",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.learned_first_compact",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.remaining_roots_compact",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.php54_catalog_cover_compact",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.robS_iff",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.reps_split",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726.php54_ge8_compact",
+     "propext, Classical.choice, Quot.sound"
+    ],
+    [
+     "PEqualNP.Outside.L_pcx_726",
+     "propext, Classical.choice, Quot.sound"
+    ]
+   ]
+  },
+  {
+   "module": "ControlsBase",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": [],
+   "negative_controls": [
+    {
+     "theorem": "neg1",
+     "line": 9,
+     "reason": "Tactic `decide` proved that the proposition\n  enum leafBase stepF (List.map iv54 (List.drop 8 vars54)) 1 (0, 55) (72, 838839) = true\nis false"
+    },
+    {
+     "theorem": "neg2",
+     "line": 11,
+     "reason": "Tactic `decide` proved that the proposition\n  leafBase (0, 7) (0, 0) = true\nis false"
+    },
+    {
+     "theorem": "neg3",
+     "line": 13,
+     "reason": "Tactic `decide` proved that the proposition\n  leafBase (0, 7) (0, 7) = true\nis false"
+    },
+    {
+     "theorem": "neg4",
+     "line": 15,
+     "reason": "Tactic `decide` proved that the proposition\n  rob0F (0, 0) (17, 0) = true\nis false"
+    }
+   ],
+   "positive_count": 1,
+   "positive_run": {
+    "exit": 0,
+    "seconds": 4.132,
+    "peak_bytes": 1828847616
+   }
+  },
+  {
+   "module": "ControlsCat",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": [],
+   "negative_controls": [
+    {
+     "theorem": "negA",
+     "line": 5,
+     "reason": "Tactic `decide` proved that the proposition\n  leafX (968704, 0) [] (0, 55) (72, 838839) = true\nis false"
+    },
+    {
+     "theorem": "negB",
+     "line": 10,
+     "reason": "Tactic `decide` proved that the proposition\n  escAllB iv54 (leafE (968704, 0)) (stepX (968704, 0)) vars54 5 (List.map coreOfMask [55]) = true\nis false"
+    },
+    {
+     "theorem": "negC",
+     "line": 12,
+     "reason": "Tactic `decide` proved that the proposition\n  clauseP (393216, 32768) (32768, 393216) = true\nis false"
+    }
+   ],
+   "positive_count": 1,
+   "positive_run": {
+    "exit": 0,
+    "seconds": 4.031,
+    "peak_bytes": 1829056512
+   }
+  },
+  {
+   "module": "ControlsCov",
+   "expected_axiom_reports": [],
+   "actual_axiom_reports": [],
+   "negative_controls": [
+    {
+     "theorem": "neg_self_ref",
+     "line": 62,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 398 [370596371296807650240] = true\nis false"
+    },
+    {
+     "theorem": "neg_forward_ref",
+     "line": 67,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 398 [370596371296816497600] = true\nis false"
+    },
+    {
+     "theorem": "neg_wrong_ref",
+     "line": 72,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 398 [370596371295636849600] = true\nis false"
+    },
+    {
+     "theorem": "neg_wrong_symmetry",
+     "line": 77,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 398 [370596371295633408960] = true\nis false"
+    },
+    {
+     "theorem": "neg_symmetry_out_of_table",
+     "line": 82,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 398 [370596371295633511360] = true\nis false"
+    },
+    {
+     "theorem": "neg_split_variable",
+     "line": 87,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 398 [370596371295633900416] = true\nis false"
+    },
+    {
+     "theorem": "neg_subhit_rep",
+     "line": 97,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 67 [9025] = true\nis false"
+    },
+    {
+     "theorem": "neg_subhit_out_of_catalog",
+     "line": 102,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 67 [9077] = true\nis false"
+    },
+    {
+     "theorem": "neg_trace_step",
+     "line": 112,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 196 [837056791444174911046094] = true\nis false"
+    },
+    {
+     "theorem": "neg_trace_dropped",
+     "line": 117,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 196 [206] = true\nis false"
+    },
+    {
+     "theorem": "neg_leaf_on_rup_clause",
+     "line": 122,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 67 [3] = true\nis false"
+    },
+    {
+     "theorem": "neg_leaf_with_remaining",
+     "line": 127,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 561 [3] = true\nis false"
+    },
+    {
+     "theorem": "neg_corrupted_digit",
+     "line": 142,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 441 [2048624189522101, 38873, 77269] = true\nis false"
+    },
+    {
+     "theorem": "neg_truncated",
+     "line": 147,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 441 [2048624189522100, 38873] = true\nis false"
+    },
+    {
+     "theorem": "neg_extra_record",
+     "line": 152,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 1 441 [2048624189522100, 38873, 77269, 3] = true\nis false"
+    },
+    {
+     "theorem": "neg_missing_entry",
+     "line": 157,
+     "reason": "Tactic `decide` proved that the proposition\n  covSp.chkSeg 32 2 441 [2048624189522100, 38873, 77269] = true\nis false"
+    },
+    {
+     "theorem": "neg_table_state",
+     "line": 162,
+     "reason": "Tactic `decide` proved that the proposition\n  covSpBad.chkSeg 32 1 441 [2048624189522100, 38873, 77269] = true\nis false"
+    },
+    {
+     "theorem": "neg_perm_table",
+     "line": 167,
+     "reason": "Tactic `decide` proved that the proposition\n  ∀ pc ∈ [17178756],\n    (∀ (i : Fin 5), fpc pc ↑i % 4 = 0 ∧ fpc pc ↑i / 4 < 5) ∧ ∀ (i j : Fin 5), fpc pc ↑i = fpc pc ↑j → i = j\nis false"
+    },
+    {
+     "theorem": "neg_root",
+     "line": 171,
+     "reason": "Tactic `decide` proved that the proposition\n  unpack 20 1152907210959880200 = (0, 0, Nat.shiftLeft 1 20 - 1)\nis false"
+    }
+   ],
+   "positive_count": 6,
+   "positive_run": {
+    "exit": 0,
+    "seconds": 4.736,
+    "peak_bytes": 1867591680
+   }
+  }
+ ]
+}

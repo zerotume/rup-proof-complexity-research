@@ -1,0 +1,943 @@
+{
+ "schema": 1,
+ "description": "Expected outcome of every module of tools/build.py. Each entry is bound to the SHA-256 of its source; a changed source invalidates the entry until it is reviewed.",
+ "axiom_whitelist": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "no_axiom_reports": "allowed (empty dependency set is within the whitelist); counted separately",
+ "derivation": "source #print axioms directives and control declarations, cross-checked name by name against the independent audit fresh-build validation (2026-12-04); expected_warnings (v2.0.0-rc2) from the same audit fresh build, identical in the author system's rc1 fresh build",
+ "modules": {
+  "SourceRobustness": {
+   "dir": "inherited",
+   "source_sha256": "dd481320324ed5828973f8e00f6541f1efb707fbbe62567928d5a4e5682e5dad",
+   "kind": "library",
+   "axiom_reports": [
+    "PEqualNP.Outside.L_meta_9208.robS_sound",
+    "PEqualNP.Outside.L_meta_9208.rob_formula_dom",
+    "PEqualNP.Outside.L_meta_9208.rob_add_taut",
+    "PEqualNP.Outside.L_meta_9208.no_short_completion",
+    "PEqualNP.Outside.L_meta_9208.rob_learn",
+    "PEqualNP.Outside.L_meta_9208.rup_delete_redundant",
+    "PEqualNP.Outside.L_meta_9208.rob_of_dag",
+    "PEqualNP.Outside.L_meta_9208.rup_remove_taut",
+    "PEqualNP.Outside.L_meta_9208.php_delete_occupied_blocker",
+    "PEqualNP.Outside.L_meta_9208.php_one_free_hole_conflict",
+    "PEqualNP.Outside.L_meta_9208.Renaming.rob",
+    "PEqualNP.Outside.L_meta_9208.Renaming.rob_php_insert"
+   ],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 126,
+     "col": 34,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    },
+    {
+     "line": 469,
+     "col": 21,
+     "code": null,
+     "message": "This simp argument is unused: Set.image_union Hint: Omit it from the simp argument list. [apply] simp [assumptions] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    }
+   ]
+  },
+  "StateModel": {
+   "dir": "inherited",
+   "source_sha256": "0d0fa09551899bf82eb751b920a84e001476238aff8caca8c077554fbf55d2bb",
+   "kind": "library",
+   "axiom_reports": [
+    "RUPResearch.bounded_refutation_iff_path",
+    "RUPResearch.rup_mono",
+    "RUPResearch.fresh_step_increases_card",
+    "RUPResearch.continuation_mono",
+    "RUPResearch.empty_not_rup_without_units",
+    "RUPResearch.not_rup_of_closed",
+    "RUPResearch.run_of_subsumes",
+    "RUPResearch.Restriction.rup_project",
+    "RUPResearch.Restriction.path_project",
+    "RUPResearch.Restriction.lower_bound_lift",
+    "RUPResearch.Restriction.path_accounting",
+    "RUPResearch.Restriction.prefix_dynamic_accounting",
+    "RUPResearch.Restriction.fixed_weight_bound",
+    "RUPResearch.VariableMap.rup_map",
+    "RUPResearch.VariableMap.restriction_lower_bound",
+    "RUPResearch.Potential.partition_admissible",
+    "RUPResearch.DynamicProgramming.within_succ",
+    "RUPResearch.Compatibility.common_origin_iff",
+    "RUPResearch.Restriction.some_idle",
+    "RUPResearch.Restriction.idle_cost_budget",
+    "RUPResearch.Potential.covering_restriction_bound",
+    "RUPResearch.Guard.run_transport",
+    "RUPResearch.Potential.fixed_weight_obstruction",
+    "RUPResearch.Restriction.candidate_restriction_iff",
+    "RUPResearch.Restriction.conflict_unproject"
+   ],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 206,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.Restriction.neg_neg`: [DecidableEq V] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 227,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.Restriction.mem_reduce`: [DecidableEq V] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 235,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.Restriction.live_lift`: [DecidableEq V] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 307,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.Restriction.reduce_empty`: [DecidableEq V] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 315,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.Restriction.project_insert_hit`: [DecidableEq V] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 325,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.Restriction.project_insert_miss`: [DecidableEq V] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 356,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.Restriction.history_length_le`: [DecidableEq V] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 382,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.Restriction.history_length_add_hits`: [DecidableEq V] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 389,
+     "col": 27,
+     "code": null,
+     "message": "This simp argument is unused: List.countP_cons Hint: Omit it from the simp argument list. [apply] simp [history, hits, hit] at * Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    },
+    {
+     "line": 405,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.Restriction.path_append`: [DecidableEq V] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    }
+   ]
+  },
+  "CatalogCoverage": {
+   "dir": "inherited",
+   "source_sha256": "d6b33801baf4d8d6c7d5c3cbe7dfb6d3aa94f315636499753497d1c1ec2ebfef",
+   "kind": "library",
+   "axiom_reports": [
+    "RUPResearch.CatalogCoverage.prefix_independent",
+    "RUPResearch.CatalogCoverage.catalog_cover"
+   ],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 56,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.CatalogCoverage.region_skip`: [DecidableEq V] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    }
+   ]
+  },
+  "CatalogRenaming": {
+   "dir": "inherited",
+   "source_sha256": "93c1d5cd434a10b17b42d75e5492315bca60128023fa3a9b14e1ee1ec3102b9f",
+   "kind": "library",
+   "axiom_reports": [
+    "RUPResearch.CatalogCoverage.minimal_rename"
+   ],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 8,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.CatalogCoverage.clause_variableMap`: [DecidableEq V] [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 31,
+     "col": 8,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.CatalogCoverage.literal_inverse`: [DecidableEq V] [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 73,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.CatalogCoverage.normalized_rename`: [DecidableEq V] [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    }
+   ]
+  },
+  "CoverageSemantics": {
+   "dir": "inherited",
+   "source_sha256": "e0ded5c314b03d9f958667815f1c800f3620a5faf2c0aa034273caa964080a99",
+   "kind": "library",
+   "axiom_reports": [
+    "RUPResearch.CatalogCoverage.sem_rename",
+    "RUPResearch.CatalogCoverage.semantic_catalog_cover"
+   ],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 41,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.CatalogCoverage.region_rename`: [DecidableEq V] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    }
+   ]
+  },
+  "OrbitCatalog": {
+   "dir": "inherited",
+   "source_sha256": "e23e5e15976687c077c9b9bdd7411b79733551683f19364c307103e9351ec334",
+   "kind": "library",
+   "axiom_reports": [
+    "RUPResearch.CatalogCoverage.orbit_rob",
+    "RUPResearch.CatalogCoverage.sem_grid_rename"
+   ],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 8,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `RUPResearch.CatalogCoverage.clause_trans`: [DecidableEq V] [DecidableEq W] [DecidableEq Z] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq V] [DecidableEq W] [DecidableEq Z] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    }
+   ]
+  },
+  "AuditReduction": {
+   "dir": "inherited",
+   "source_sha256": "5f8c42caa113ad5648848ce40a277e0cc4adea89418b6dd1c08a354aaeada634",
+   "kind": "audit",
+   "axiom_reports": [
+    "AuditGlue.section_B",
+    "AuditGlue.section_E",
+    "AuditGlue.php54_ge8_conditional",
+    "AuditGlue.base_gives_7"
+   ],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 17,
+     "col": 28,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    }
+   ]
+  },
+  "RobDefs": {
+   "dir": "theory",
+   "source_sha256": "8cd0f5f587465774ebc2e830327b73e1147bdce033e5ab117a61e0a48abd434b",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 64,
+     "col": 64,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    }
+   ]
+  },
+  "RCores": {
+   "dir": "theory",
+   "source_sha256": "6b3ea2ded083090187f9a519921bc099a2edb4a28251aa290a0df40585f1c0c8",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 21,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `PEqualNP.Outside.L_pcx_726.negLit_negLit'`: [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 29,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `PEqualNP.Outside.L_pcx_726.rob_forced`: [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 58,
+     "col": 4,
+     "code": null,
+     "message": "`push_neg` has been deprecated. Prefer using `push Not` instead. If you'd rather continue using `push_neg` in your project, you can implement it as follows: ``` open Lean.Parser.Tactic in macro \"push_neg\" cfg:optConfig loc:(location)? : tactic => `(tactic| push $cfg:optConfig Not $[$loc]?) ```"
+    }
+   ]
+  },
+  "MaskGeneric": {
+   "dir": "tools",
+   "source_sha256": "6c2f83659e650aa35ef5621927e8c03034ae4ffdcb70fa0596c35935122e7d22",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 70,
+     "col": 21,
+     "code": null,
+     "message": "`cond_false` has been deprecated: Use `Bool.cond_false` instead Hint: Replace the deprecated name: B̲o̲o̲l̲.̲cond_false"
+    },
+    {
+     "line": 76,
+     "col": 21,
+     "code": null,
+     "message": "`cond_true` has been deprecated: Use `Bool.cond_true` instead Hint: Replace the deprecated name: B̲o̲o̲l̲.̲cond_true"
+    },
+    {
+     "line": 63,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `PEqualNP.Outside.L_pcx_726.mP_testBit`: [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 93,
+     "col": 21,
+     "code": null,
+     "message": "`cond_false` has been deprecated: Use `Bool.cond_false` instead Hint: Replace the deprecated name: B̲o̲o̲l̲.̲cond_false"
+    },
+    {
+     "line": 102,
+     "col": 21,
+     "code": null,
+     "message": "`cond_true` has been deprecated: Use `Bool.cond_true` instead Hint: Replace the deprecated name: B̲o̲o̲l̲.̲cond_true"
+    },
+    {
+     "line": 86,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `PEqualNP.Outside.L_pcx_726.mN_testBit`: [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 159,
+     "col": 31,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    },
+    {
+     "line": 159,
+     "col": 68,
+     "code": null,
+     "message": "`cond_false` has been deprecated: Use `Bool.cond_false` instead Hint: Replace the deprecated name: B̲o̲o̲l̲.̲cond_false"
+    },
+    {
+     "line": 165,
+     "col": 31,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    },
+    {
+     "line": 165,
+     "col": 69,
+     "code": null,
+     "message": "`cond_true` has been deprecated: Use `Bool.cond_true` instead Hint: Replace the deprecated name: B̲o̲o̲l̲.̲cond_true"
+    },
+    {
+     "line": 234,
+     "col": 21,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    },
+    {
+     "line": 239,
+     "col": 29,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    },
+    {
+     "line": 229,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `PEqualNP.Outside.L_pcx_726.rob0_of_goods`: [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 252,
+     "col": 27,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    },
+    {
+     "line": 274,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `PEqualNP.Outside.L_pcx_726.covered_base`: [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    }
+   ]
+  },
+  "MaskCores": {
+   "dir": "tools",
+   "source_sha256": "ddf851b8a1a7320c010bd4de249fd031c2290e883729aafcb995e42b92f38094",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 22,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `PEqualNP.Outside.L_pcx_726.denP_extend`: [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 98,
+     "col": 30,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    },
+    {
+     "line": 140,
+     "col": 6,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    }
+   ]
+  },
+  "CovGeneric": {
+   "dir": "tools",
+   "source_sha256": "f2bcb6c9ed94fdc73ce07891c92596539968368a164c52665426fd50be9b327f",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 254,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `PEqualNP.Outside.L_pcx_726.mem_remL`: [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 297,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `PEqualNP.Outside.L_pcx_726.pm_iv`: [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 313,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `PEqualNP.Outside.L_pcx_726.mem_clause_iff`: [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    },
+    {
+     "line": 343,
+     "col": 0,
+     "code": null,
+     "message": "automatically included section variable(s) unused in theorem `PEqualNP.Outside.L_pcx_726.not_rup_of_rob0`: [DecidableEq W] consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them: omit [DecidableEq W] in theorem ... Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+    }
+   ]
+  },
+  "PHPFast": {
+   "dir": "php54",
+   "source_sha256": "4412450f91561c4fa1b3260cdec6a596b412b17faf34f27747b337bfc527ad54",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 93,
+     "col": 30,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    },
+    {
+     "line": 96,
+     "col": 30,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    },
+    {
+     "line": 211,
+     "col": 21,
+     "code": null,
+     "message": "`Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲"
+    },
+    {
+     "line": 213,
+     "col": 17,
+     "code": null,
+     "message": "`cond_false` has been deprecated: Use `Bool.cond_false` instead Hint: Replace the deprecated name: B̲o̲o̲l̲.̲cond_false"
+    },
+    {
+     "line": 226,
+     "col": 17,
+     "code": null,
+     "message": "`cond_true` has been deprecated: Use `Bool.cond_true` instead Hint: Replace the deprecated name: B̲o̲o̲l̲.̲cond_true"
+    }
+   ]
+  },
+  "PHPCat": {
+   "dir": "php54",
+   "source_sha256": "e66cee129070a7beef7c1176ebd0d48ade4d9fa5cafb1d51fe56d84566884133",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_warnings": [
+    {
+     "line": 99,
+     "col": 22,
+     "code": null,
+     "message": "Variable name `a` is not explicitly referenced. Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning: [apply] _a Note: This linter can be disabled with `set_option linter.unusedVariables false`"
+    },
+    {
+     "line": 99,
+     "col": 24,
+     "code": null,
+     "message": "Variable name `b` is not explicitly referenced. Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning: [apply] _b Note: This linter can be disabled with `set_option linter.unusedVariables false`"
+    }
+   ]
+  },
+  "PHPBase": {
+   "dir": "php54",
+   "source_sha256": "ce4750210caf1f39938cb2b7cb87769573ad4edc39b8c8b029cea668427118cf",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ]
+  },
+  "PHPCatMain": {
+   "dir": "php54",
+   "source_sha256": "61ee1a5cbe65730cc29c85613c22dec23c02d665097b9d11fbd580f9b5b2673b",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ]
+  },
+  "CovPHP": {
+   "dir": "php54",
+   "source_sha256": "232a55a5041802b456a7f9d41e7d201b819613f4164b98dfc99f38a972f0dfcf",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ]
+  },
+  "CovMain": {
+   "dir": "php54",
+   "source_sha256": "ec2c79a253f3720d95d96cede5e66ba5fe6e04eb3bc35c7c69e31b185cf0bb1e",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ]
+  },
+  "Final": {
+   "dir": "php54",
+   "source_sha256": "9c5637c79c9a80c6702d53c5808a4b9baf51e87574e05e23ecf79fb1f6c9c592",
+   "kind": "library",
+   "axiom_reports": [],
+   "expected_outputs": [
+    "olean"
+   ]
+  },
+  "AuditBase": {
+   "dir": "tests",
+   "source_sha256": "80061c52debc090d0b1d7b9064e7a4299f610d9a75c86fceabf8897b4aead396",
+   "kind": "audit",
+   "axiom_reports": [
+    "PEqualNP.Outside.L_pcx_726.php54_rob5_base_compact",
+    "PEqualNP.Outside.L_pcx_726.rob0F_sound",
+    "PEqualNP.Outside.L_pcx_726.coll_good",
+    "PEqualNP.Outside.L_pcx_726.covered_of_enum",
+    "PEqualNP.Outside.L_pcx_726.clauseP_sound"
+   ],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_check_output": [
+    "php54_rob5_base_compact : RobS (PHP 5 4) 5 ∅"
+   ]
+  },
+  "AuditCat": {
+   "dir": "tests",
+   "source_sha256": "5f9eb912245ef9f36a7c5a0e9b15b37ab5f30d6b344b97c4e059e9a2cbb20a0d",
+   "kind": "audit",
+   "axiom_reports": [
+    "PEqualNP.Outside.L_pcx_726.remaining_roots_compact",
+    "PEqualNP.Outside.L_pcx_726.learned_first_compact",
+    "PEqualNP.Outside.L_pcx_726.rob5_L1",
+    "PEqualNP.Outside.L_pcx_726.rob5_D6",
+    "PEqualNP.Outside.L_pcx_726.rob5_D7",
+    "PEqualNP.Outside.L_pcx_726.rob5_cat",
+    "PEqualNP.Outside.L_pcx_726.main_of_covered",
+    "PEqualNP.Outside.L_pcx_726.esc_of_covered",
+    "PEqualNP.Outside.L_pcx_726.escAll_sound",
+    "PEqualNP.Outside.L_pcx_726.denP_masks"
+   ],
+   "expected_outputs": [
+    "olean"
+   ],
+   "expected_check_output": [
+    "remaining_roots_compact : ∀ C ∈ remainingReps, RobS (insert C (PHP 5 4)) 5 ∅",
+    "learned_first_compact : RobS (insert learnedFirst (PHP 5 4)) 5 ∅"
+   ]
+  },
+  "AuditCov": {
+   "dir": "tests",
+   "source_sha256": "301f7fbd389c4f7da451d24393fdad6bfd0e1e1382221b29edd62af6e2b32d5a",
+   "kind": "audit",
+   "axiom_reports": [
+    "PEqualNP.Outside.L_pcx_726.php54_catalog_cover_compact",
+    "PEqualNP.Outside.L_pcx_726.reps_split",
+    "PEqualNP.Outside.L_pcx_726.seg_sound",
+    "PEqualNP.Outside.L_pcx_726.chk_sound",
+    "PEqualNP.Outside.L_pcx_726.cov_root",
+    "PEqualNP.Outside.L_pcx_726.cov_catalog",
+    "PEqualNP.Outside.L_pcx_726.ok54",
+    "PEqualNP.Outside.L_pcx_726.sem_sub",
+    "PEqualNP.Outside.L_pcx_726.not_rup_of_rob0",
+    "PEqualNP.Outside.L_pcx_726.denP_swap",
+    "PEqualNP.Outside.L_pcx_726.pm_iv",
+    "PEqualNP.Outside.L_pcx_726.covT10"
+   ],
+   "expected_outputs": [
+    "olean"
+   ]
+  },
+  "AuditLibrary": {
+   "dir": "tests",
+   "source_sha256": "54f285510e6f122bb622195c7da9e060f6c0b2d9649f7f672670f33ffbcee19b",
+   "kind": "audit",
+   "axiom_reports": [
+    "PEqualNP.Outside.L_pcx_726.rob_of_defaults",
+    "PEqualNP.Outside.L_pcx_726.rob_forced",
+    "PEqualNP.Outside.L_pcx_726.forced_of_direct",
+    "PEqualNP.Outside.L_pcx_726.rob_defaults_direct",
+    "PEqualNP.Outside.L_pcx_726.rob_cores",
+    "PEqualNP.Outside.L_pcx_726.rob_cores_root",
+    "PEqualNP.Outside.L_pcx_726.clauseP_sound",
+    "PEqualNP.Outside.L_pcx_726.rob0_of_goods",
+    "PEqualNP.Outside.L_pcx_726.falsB_sound",
+    "PEqualNP.Outside.L_pcx_726.covered_cons",
+    "PEqualNP.Outside.L_pcx_726.covered_of_enum",
+    "PEqualNP.Outside.L_pcx_726.main_of_covered",
+    "PEqualNP.Outside.L_pcx_726.esc_of_covered",
+    "PEqualNP.Outside.L_pcx_726.escAll_sound",
+    "PEqualNP.Outside.L_pcx_726.sem_sub",
+    "PEqualNP.Outside.L_pcx_726.stepU_sound",
+    "PEqualNP.Outside.L_pcx_726.runTr_sound",
+    "PEqualNP.Outside.L_pcx_726.chk_sound",
+    "PEqualNP.Outside.L_pcx_726.seg_sound",
+    "PEqualNP.Outside.L_pcx_726.cov_root",
+    "PEqualNP.Outside.L_pcx_726.cov_catalog",
+    "PEqualNP.Outside.L_pcx_726.rob0F_sound",
+    "PEqualNP.Outside.L_pcx_726.coll_good",
+    "PEqualNP.Outside.L_pcx_726.rob5_cat",
+    "PEqualNP.Outside.L_pcx_726.ok54",
+    "PEqualNP.Outside.L_pcx_726.php54_rob5_base_compact",
+    "PEqualNP.Outside.L_pcx_726.learned_first_compact",
+    "PEqualNP.Outside.L_pcx_726.remaining_roots_compact",
+    "PEqualNP.Outside.L_pcx_726.php54_catalog_cover_compact",
+    "PEqualNP.Outside.L_pcx_726.robS_iff",
+    "PEqualNP.Outside.L_pcx_726.reps_split",
+    "PEqualNP.Outside.L_pcx_726.php54_ge8_compact",
+    "PEqualNP.Outside.L_pcx_726"
+   ],
+   "expected_outputs": [
+    "olean"
+   ]
+  },
+  "ControlsBase": {
+   "dir": "tests",
+   "source_sha256": "d3d749b845b2332286b106a48bac4adbae3039fb7b9955d06ddb5210a683ef8c",
+   "kind": "negative-controls",
+   "negatives": [
+    {
+     "name": "neg1",
+     "line": 9,
+     "col": 2,
+     "category": "decide_false",
+     "proposition": "enum leafBase stepF (List.map iv54 (List.drop 8 vars54)) 1 (0, 55) (72, 838839) = true"
+    },
+    {
+     "name": "neg2",
+     "line": 11,
+     "col": 51,
+     "category": "decide_false",
+     "proposition": "leafBase (0, 7) (0, 0) = true"
+    },
+    {
+     "name": "neg3",
+     "line": 13,
+     "col": 51,
+     "category": "decide_false",
+     "proposition": "leafBase (0, 7) (0, 7) = true"
+    },
+    {
+     "name": "neg4",
+     "line": 15,
+     "col": 49,
+     "category": "decide_false",
+     "proposition": "rob0F (0, 0) (17, 0) = true"
+    }
+   ],
+   "axiom_reports": [],
+   "expected_outputs": [],
+   "positives_checked_in": "ControlsBasePositive"
+  },
+  "ControlsCat": {
+   "dir": "tests",
+   "source_sha256": "bf6056c1366a0bcb1cfceb9045a6cbb158ad1ad690cc1fe7c238d3604e9882bd",
+   "kind": "negative-controls",
+   "negatives": [
+    {
+     "name": "negA",
+     "line": 5,
+     "col": 70,
+     "category": "decide_false",
+     "proposition": "leafX (968704, 0) [] (0, 55) (72, 838839) = true"
+    },
+    {
+     "name": "negB",
+     "line": 10,
+     "col": 39,
+     "category": "decide_false",
+     "proposition": "escAllB iv54 (leafE (968704, 0)) (stepX (968704, 0)) vars54 5 (List.map coreOfMask [55]) = true"
+    },
+    {
+     "name": "negC",
+     "line": 12,
+     "col": 68,
+     "category": "decide_false",
+     "proposition": "clauseP (393216, 32768) (32768, 393216) = true"
+    }
+   ],
+   "axiom_reports": [],
+   "expected_outputs": [],
+   "positives_checked_in": "ControlsCatPositive"
+  },
+  "ControlsCov": {
+   "dir": "tests",
+   "source_sha256": "dd31fe365500d4b3b8d07b47eb9864051479f692fd3cd790c310f18f0e2d04a9",
+   "kind": "negative-controls",
+   "negatives": [
+    {
+     "name": "neg_self_ref",
+     "line": 62,
+     "col": 57,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 398 [370596371296807650240] = true"
+    },
+    {
+     "name": "neg_forward_ref",
+     "line": 67,
+     "col": 57,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 398 [370596371296816497600] = true"
+    },
+    {
+     "name": "neg_wrong_ref",
+     "line": 72,
+     "col": 57,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 398 [370596371295636849600] = true"
+    },
+    {
+     "name": "neg_wrong_symmetry",
+     "line": 77,
+     "col": 57,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 398 [370596371295633408960] = true"
+    },
+    {
+     "name": "neg_symmetry_out_of_table",
+     "line": 82,
+     "col": 57,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 398 [370596371295633511360] = true"
+    },
+    {
+     "name": "neg_split_variable",
+     "line": 87,
+     "col": 57,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 398 [370596371295633900416] = true"
+    },
+    {
+     "name": "neg_subhit_rep",
+     "line": 97,
+     "col": 39,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 67 [9025] = true"
+    },
+    {
+     "name": "neg_subhit_out_of_catalog",
+     "line": 102,
+     "col": 39,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 67 [9077] = true"
+    },
+    {
+     "name": "neg_trace_step",
+     "line": 112,
+     "col": 60,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 196 [837056791444174911046094] = true"
+    },
+    {
+     "name": "neg_trace_dropped",
+     "line": 117,
+     "col": 39,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 196 [206] = true"
+    },
+    {
+     "name": "neg_leaf_on_rup_clause",
+     "line": 122,
+     "col": 36,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 67 [3] = true"
+    },
+    {
+     "name": "neg_leaf_with_remaining",
+     "line": 127,
+     "col": 37,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 561 [3] = true"
+    },
+    {
+     "name": "neg_corrupted_digit",
+     "line": 142,
+     "col": 66,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 441 [2048624189522101, 38873, 77269] = true"
+    },
+    {
+     "name": "neg_truncated",
+     "line": 147,
+     "col": 59,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 441 [2048624189522100, 38873] = true"
+    },
+    {
+     "name": "neg_extra_record",
+     "line": 152,
+     "col": 69,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 1 441 [2048624189522100, 38873, 77269, 3] = true"
+    },
+    {
+     "name": "neg_missing_entry",
+     "line": 157,
+     "col": 66,
+     "category": "decide_false",
+     "proposition": "covSp.chkSeg 32 2 441 [2048624189522100, 38873, 77269] = true"
+    },
+    {
+     "name": "neg_table_state",
+     "line": 162,
+     "col": 69,
+     "category": "decide_false",
+     "proposition": "covSpBad.chkSeg 32 1 441 [2048624189522100, 38873, 77269] = true"
+    },
+    {
+     "name": "neg_perm_table",
+     "line": 167,
+     "col": 53,
+     "category": "decide_false",
+     "proposition": "∀ pc ∈ [17178756], (∀ (i : Fin 5), fpc pc ↑i % 4 = 0 ∧ fpc pc ↑i / 4 < 5) ∧ ∀ (i j : Fin 5), fpc pc ↑i = fpc pc ↑j → i = j"
+    },
+    {
+     "name": "neg_root",
+     "line": 171,
+     "col": 79,
+     "category": "decide_false",
+     "proposition": "unpack 20 1152907210959880200 = (0, 0, Nat.shiftLeft 1 20 - 1)"
+    }
+   ],
+   "axiom_reports": [],
+   "expected_outputs": [],
+   "positives_checked_in": "ControlsCovPositive"
+  },
+  "ControlsBasePositive": {
+   "dir": "tests",
+   "source_sha256": "7ce23e79706b2be8ae994c3574d17bc31d2f55a598613419ece94c9fe7c35077",
+   "kind": "positive-controls",
+   "axiom_reports": [
+    "PEqualNP.Outside.L_pcx_726.pos1"
+   ],
+   "expected_outputs": [
+    "olean"
+   ]
+  },
+  "ControlsCatPositive": {
+   "dir": "tests",
+   "source_sha256": "2c8c78e59be6ea5c787266301b5c4503770db8959eff63f0e667e7bcb57efa9b",
+   "kind": "positive-controls",
+   "axiom_reports": [
+    "PEqualNP.Outside.L_pcx_726.posA"
+   ],
+   "expected_outputs": [
+    "olean"
+   ]
+  },
+  "ControlsCovPositive": {
+   "dir": "tests",
+   "source_sha256": "22afe3413af3788ef6d4d27e12000e7622ddb20372b73e4a5d06caff49262349",
+   "kind": "positive-controls",
+   "axiom_reports": [
+    "PEqualNP.Outside.L_pcx_726.pos_split",
+    "PEqualNP.Outside.L_pcx_726.pos_subhit",
+    "PEqualNP.Outside.L_pcx_726.pos_redundant",
+    "PEqualNP.Outside.L_pcx_726.pos_leaf",
+    "PEqualNP.Outside.L_pcx_726.pos_multi",
+    "PEqualNP.Outside.L_pcx_726.pos_root"
+   ],
+   "expected_outputs": [
+    "olean"
+   ]
+  }
+ },
+ "totals": {
+  "library_audit_reports": 108,
+  "positive_control_reports": 8,
+  "negative_controls": 26,
+  "library_audit_expected_warnings": 52
+ },
+ "warning_policy": "library/audit modules may contain exactly the listed linter warnings (position, code, whitespace-normalised full text); any other warning, and any info-severity diagnostic, is rejected (v2.0.0-rc2, re-audit finding N03)"
+}

@@ -1,0 +1,118 @@
+theorem PEqualNP.Outside.L_pcx_726.rob_forced :
+  forall {W : Type 0} [inst._@.RCores.3304418579._hygCtx._hyg.3 : DecidableEq W]
+    {G : Set (PEqualNP.ProofComplexity.Clause W)} {l : PEqualNP.ProofComplexity.Literal W} (k : Nat)
+    (X : Set (PEqualNP.ProofComplexity.Literal W)),
+  Exists
+      (fun (D : PEqualNP.ProofComplexity.Clause W) =>
+      And (Membership.mem G D)
+        (And (Membership.mem D l)
+          (forall (l' : PEqualNP.ProofComplexity.Literal W),
+          Membership.mem D l' → Ne l' l → Membership.mem X (PEqualNP.Search.negLit l')))) →
+  PEqualNP.Outside.L_pcx_726.RobS G k X → PEqualNP.Outside.L_pcx_726.RobS G k (Max.max X (Singleton.singleton l)) :=
+  _
+
+theorem PEqualNP.Outside.L_pcx_726.forced_of_direct :
+  forall {W : Type 0} [inst._@.RCores.702334447._hygCtx._hyg.3 : DecidableEq W]
+    {G : Set (PEqualNP.ProofComplexity.Clause W)} {X : Set (PEqualNP.ProofComplexity.Literal W)}
+    {x : PEqualNP.ProofComplexity.Literal W},
+  PEqualNP.Outside.L_pcx_726.Direct G (Max.max X (Singleton.singleton x)) → Not
+      (PEqualNP.Outside.L_pcx_726.Direct G X) →
+  Exists
+    (fun (D : PEqualNP.ProofComplexity.Clause W) =>
+    And (Membership.mem G D)
+      (And (Membership.mem D (PEqualNP.Search.negLit x))
+        (forall (l' : PEqualNP.ProofComplexity.Literal W),
+        Membership.mem D l' → Ne l' (PEqualNP.Search.negLit x) → Membership.mem X (PEqualNP.Search.negLit l')))) :=
+  _
+
+theorem PEqualNP.Outside.L_pcx_726.rob_defaults_direct :
+  forall {W : Type 0} [inst._@.RCores.2360112966._hygCtx._hyg.3 : DecidableEq W]
+    {G : Set (PEqualNP.ProofComplexity.Clause W)} (L : Finset (PEqualNP.ProofComplexity.Literal W)),
+  (forall (m : PEqualNP.ProofComplexity.Literal W),
+    Or (Membership.mem L m) (Membership.mem L (PEqualNP.Search.negLit m))) →
+  (forall (k : Nat) (S : Set (PEqualNP.ProofComplexity.Literal W)),
+  Not (PEqualNP.Outside.L_pcx_726.Direct G S) → (forall (T : Finset (PEqualNP.ProofComplexity.Literal W)),
+    LE.le T L → LE.le (Finset.card T) k → (forall (t : PEqualNP.ProofComplexity.Literal W),
+      Membership.mem T t → Not (Membership.mem S (PEqualNP.Search.negLit t))) →
+    Or (PEqualNP.Outside.L_pcx_726.Direct G (Max.max S (SetLike.coe T)))
+      (PEqualNP.Outside.L_pcx_726.RobS G (OfNat.ofNat 0) (Max.max S (SetLike.coe T)))) →
+  PEqualNP.Outside.L_pcx_726.RobS G k S) :=
+  _
+
+theorem PEqualNP.Outside.L_pcx_726.rob_cores :
+  forall {W : Type 0} [inst._@.RCores.1512497930._hygCtx._hyg.3 : DecidableEq W]
+    {G : Set (PEqualNP.ProofComplexity.Clause W)} (L : Finset (PEqualNP.ProofComplexity.Literal W)),
+  (forall (m : PEqualNP.ProofComplexity.Literal W),
+    Or (Membership.mem L m) (Membership.mem L (PEqualNP.Search.negLit m))) →
+  (forall (t : PEqualNP.ProofComplexity.Literal W),
+    Membership.mem L t → Not (Membership.mem L (PEqualNP.Search.negLit t))) →
+  (forall (Cores : Finset (Finset (PEqualNP.ProofComplexity.Literal W))) (K : Nat),
+  (forall (B : Finset (PEqualNP.ProofComplexity.Literal W)) (a._@._internal._hyg.0 : Membership.mem Cores B)
+      (n : PEqualNP.ProofComplexity.Literal W) (a._@._internal._hyg.0 : Membership.mem B n)
+      (T : Finset (PEqualNP.ProofComplexity.Literal W)),
+    LE.le T L → LE.le (HAdd.hAdd (Finset.card T) (Finset.card B)) K → (forall (t :
+          PEqualNP.ProofComplexity.Literal W),
+      Membership.mem T t → Not
+        (Membership.mem (Max.max (SetLike.coe (Finset.erase B n)) (Singleton.singleton (PEqualNP.Search.negLit n)))
+          (PEqualNP.Search.negLit t))) →
+    Or
+      (PEqualNP.Outside.L_pcx_726.Direct G
+        (Max.max (Max.max (SetLike.coe (Finset.erase B n)) (Singleton.singleton (PEqualNP.Search.negLit n)))
+          (SetLike.coe T)))
+      (PEqualNP.Outside.L_pcx_726.RobS G (OfNat.ofNat 0)
+        (Max.max (Max.max (SetLike.coe (Finset.erase B n)) (Singleton.singleton (PEqualNP.Search.negLit n)))
+          (SetLike.coe T)))) →
+  (forall (k : Nat) (S : Finset (PEqualNP.ProofComplexity.Literal W)),
+  LE.le S L → LE.le (HAdd.hAdd (Finset.card S) k) K → Not (PEqualNP.Outside.L_pcx_726.Direct G (SetLike.coe S)) →
+  (forall (B : Finset (PEqualNP.ProofComplexity.Literal W)), Membership.mem Cores B → Not (LE.le B S)) →
+  (forall (T : Finset (PEqualNP.ProofComplexity.Literal W)),
+    LE.le T L → LE.le (Finset.card T) k → Or (PEqualNP.Outside.L_pcx_726.Direct G (SetLike.coe (Max.max S T)))
+      (Or
+        (Exists
+          (fun (B : Finset (PEqualNP.ProofComplexity.Literal W)) =>
+          And (Membership.mem Cores B) (LE.le B (Max.max S T))))
+        (PEqualNP.Outside.L_pcx_726.RobS G (OfNat.ofNat 0) (SetLike.coe (Max.max S T))))) →
+  PEqualNP.Outside.L_pcx_726.RobS G k (SetLike.coe S))) :=
+  _
+
+theorem PEqualNP.Outside.L_pcx_726.rob_cores_root :
+  forall {W : Type 0} [inst._@.RCores.2040100994._hygCtx._hyg.3 : DecidableEq W]
+    {G : Set (PEqualNP.ProofComplexity.Clause W)} (L : Finset (PEqualNP.ProofComplexity.Literal W))
+    (cover :
+      (forall (m : PEqualNP.ProofComplexity.Literal W),
+      Or (Membership.mem L m) (Membership.mem L (PEqualNP.Search.negLit m))))
+    (nocomp :
+      (forall (t : PEqualNP.ProofComplexity.Literal W),
+      Membership.mem L t → Not (Membership.mem L (PEqualNP.Search.negLit t))))
+    (Cores : Finset (Finset (PEqualNP.ProofComplexity.Literal W))) (K : Nat),
+  (forall (B : Finset (PEqualNP.ProofComplexity.Literal W)) (a._@._internal._hyg.0 : Membership.mem Cores B)
+      (n : PEqualNP.ProofComplexity.Literal W) (a._@._internal._hyg.0 : Membership.mem B n)
+      (T : Finset (PEqualNP.ProofComplexity.Literal W)),
+    LE.le T L → LE.le (HAdd.hAdd (Finset.card T) (Finset.card B)) K → (forall (t :
+          PEqualNP.ProofComplexity.Literal W),
+      Membership.mem T t → Not
+        (Membership.mem (Max.max (SetLike.coe (Finset.erase B n)) (Singleton.singleton (PEqualNP.Search.negLit n)))
+          (PEqualNP.Search.negLit t))) →
+    Or
+      (PEqualNP.Outside.L_pcx_726.Direct G
+        (Max.max (Max.max (SetLike.coe (Finset.erase B n)) (Singleton.singleton (PEqualNP.Search.negLit n)))
+          (SetLike.coe T)))
+      (PEqualNP.Outside.L_pcx_726.RobS G (OfNat.ofNat 0)
+        (Max.max (Max.max (SetLike.coe (Finset.erase B n)) (Singleton.singleton (PEqualNP.Search.negLit n)))
+          (SetLike.coe T)))) →
+  (forall (B : Finset (PEqualNP.ProofComplexity.Literal W)), Membership.mem Cores B → Finset.Nonempty B) → Not
+      (PEqualNP.Outside.L_pcx_726.Direct G EmptyCollection.emptyCollection) →
+  (forall (T : Finset (PEqualNP.ProofComplexity.Literal W)),
+    LE.le T L → LE.le (Finset.card T) K → Or (PEqualNP.Outside.L_pcx_726.Direct G (SetLike.coe T))
+      (Or (Exists (fun (B : Finset (PEqualNP.ProofComplexity.Literal W)) => And (Membership.mem Cores B) (LE.le B T)))
+        (PEqualNP.Outside.L_pcx_726.RobS G (OfNat.ofNat 0) (SetLike.coe T)))) →
+  PEqualNP.Outside.L_pcx_726.RobS G K EmptyCollection.emptyCollection :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 4585 declarations with no errors
