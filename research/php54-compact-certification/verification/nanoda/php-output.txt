@@ -1,0 +1,20 @@
+theorem PEqualNP.Outside.L_pcx_726.php54_rob5_base_compact :
+  PEqualNP.Outside.L_pcx_726.RobS (PEqualNP.ProofComplexity.PHP (OfNat.ofNat 5) (OfNat.ofNat 4)) (OfNat.ofNat 5)
+    EmptyCollection.emptyCollection :=
+  _
+
+theorem PEqualNP.Outside.L_pcx_726.php54_ge8_compact :
+  Not
+    (Exists
+      (fun (ρ : List (PEqualNP.ProofComplexity.Clause (Prod (Fin (OfNat.ofNat 5)) (Fin (OfNat.ofNat 4))))) =>
+      And (PEqualNP.Search.IsRUPRun (PEqualNP.ProofComplexity.PHP (OfNat.ofNat 5) (OfNat.ofNat 4)) ρ)
+        (And (Membership.mem ρ EmptyCollection.emptyCollection) (LE.le (List.length ρ) (OfNat.ofNat 7))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7534 declarations with no errors

@@ -1,0 +1,22 @@
+{
+ "observed_utc": "2026-12-04T03:28:06.995066+00:00",
+ "pull": {
+  "base_ref": "main",
+  "head_sha": "dd95cb6ad02ebb38191952e1fee5c760b727a548",
+  "html_url": "https://github.com/open-goat/pequalnp-proofs/pull/164821",
+  "merged": false,
+  "merged_at": null,
+  "number": 164821,
+  "state": "open",
+  "updated_at": "2026-12-03T22:03:22Z"
+ },
+ "checks": {
+  "check_runs": [],
+  "total_count": 0
+ },
+ "statuses": {
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0
+ }
+}

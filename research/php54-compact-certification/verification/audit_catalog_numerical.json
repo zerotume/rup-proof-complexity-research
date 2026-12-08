@@ -1,0 +1,62 @@
+{
+ "L1": {
+  "default_sets": 21700,
+  "direct": 85,
+  "non_direct_conflicts": 0,
+  "escape_leaves": 0
+ },
+ "D2": {
+  "default_sets": 21700,
+  "direct": 85,
+  "non_direct_conflicts": 0,
+  "escape_leaves": 0
+ },
+ "D3": {
+  "default_sets": 21700,
+  "direct": 85,
+  "non_direct_conflicts": 0,
+  "escape_leaves": 0
+ },
+ "D4": {
+  "default_sets": 21700,
+  "direct": 85,
+  "non_direct_conflicts": 0,
+  "escape_leaves": 0
+ },
+ "D5": {
+  "default_sets": 21700,
+  "direct": 85,
+  "non_direct_conflicts": 0,
+  "escape_leaves": 0
+ },
+ "D6": {
+  "default_sets": 21700,
+  "direct": 85,
+  "non_direct_conflicts": 28,
+  "escape_leaves": 200,
+  "x02_both_conflict": true
+ },
+ "D7": {
+  "default_sets": 21700,
+  "direct": 85,
+  "non_direct_conflicts": 28,
+  "escape_leaves": 200
+ },
+ "D8": {
+  "default_sets": 21700,
+  "direct": 85,
+  "non_direct_conflicts": 16,
+  "escape_leaves": 80
+ },
+ "D9": {
+  "default_sets": 21700,
+  "direct": 85,
+  "non_direct_conflicts": 6,
+  "escape_leaves": 30
+ },
+ "structure": {
+  "shared_nodes": 1004,
+  "permutation_pairs": 726
+ },
+ "seconds": 17.3658534999704
+}

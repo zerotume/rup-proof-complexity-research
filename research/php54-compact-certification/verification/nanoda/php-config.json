@@ -1,0 +1,19 @@
+{
+ "export_file_path": "php.ndjson",
+ "use_stdin": false,
+ "num_threads": 1,
+ "permitted_axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "unpermitted_axiom_hard_error": true,
+ "nat_extension": true,
+ "string_extension": true,
+ "pp_declars": [
+  "PEqualNP.Outside.L_pcx_726.php54_rob5_base_compact",
+  "PEqualNP.Outside.L_pcx_726.php54_ge8_compact"
+ ],
+ "pp_to_stdout": true,
+ "print_success_message": true
+}

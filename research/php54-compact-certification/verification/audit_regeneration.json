@@ -1,0 +1,94 @@
+[
+ {
+  "command": [
+   "python.exe",
+   "-B",
+   "gen_phpbase.py",
+   "2000",
+   "5"
+  ],
+  "exit": 0,
+  "seconds": 0.28081069997278973,
+  "target": "lean/php54/PHPBase.lean",
+  "sha256": "ce4750210caf1f39938cb2b7cb87769573ad4edc39b8c8b029cea668427118cf",
+  "matches_original": true
+ },
+ {
+  "command": [
+   "python.exe",
+   "-B",
+   "gen_phpcat.py",
+   "build",
+   "1000"
+  ],
+  "exit": 0,
+  "seconds": 1.4059486000332981,
+  "target": "lean/php54/PHPCatMain.lean",
+  "sha256": "61ee1a5cbe65730cc29c85613c22dec23c02d665097b9d11fbd580f9b5b2673b",
+  "matches_original": true
+ },
+ {
+  "command": [
+   "python.exe",
+   "-B",
+   "cov_extract.py"
+  ],
+  "exit": 0,
+  "seconds": 0.3681794999865815,
+  "target": "analysis/cov_nodes.json",
+  "sha256": "0e26c89c494963a41fadc3132bdf6ea4f08ed3dead06cca2408d7bf1b2fd1e78",
+  "matches_original": true
+ },
+ {
+  "command": [
+   "python.exe",
+   "-B",
+   "gen_cov.py",
+   "500"
+  ],
+  "exit": 0,
+  "seconds": 0.24810359999537468,
+  "target": "lean/php54/CovMain.lean",
+  "sha256": "ec2c79a253f3720d95d96cede5e66ba5fe6e04eb3bc35c7c69e31b185cf0bb1e",
+  "matches_original": true
+ },
+ {
+  "command": [
+   "python.exe",
+   "-B",
+   "gen_cov_controls.py"
+  ],
+  "exit": 0,
+  "seconds": 0.16015050001442432,
+  "target": "lean/tests/ControlsCov.lean",
+  "sha256": "dd31fe365500d4b3b8d07b47eb9864051479f692fd3cd790c310f18f0e2d04a9",
+  "matches_original": true
+ },
+ {
+  "command": [
+   "python.exe",
+   "-B",
+   "assemble.py",
+   "--out",
+   "assembled.lean"
+  ],
+  "exit": 0,
+  "seconds": 0.28939539997372776,
+  "sha256": "5d320dfb018db078c3fb66daad53cbe117fb38a8fa9a0944a31a0ea1a240320d",
+  "matches_original": true
+ },
+ {
+  "command": [
+   "python.exe",
+   "-B",
+   "-O",
+   "assemble.py",
+   "--out",
+   "assembled-opt.lean"
+  ],
+  "exit": 0,
+  "seconds": 0.48251170001458377,
+  "sha256": "5d320dfb018db078c3fb66daad53cbe117fb38a8fa9a0944a31a0ea1a240320d",
+  "matches_original": true
+ }
+]

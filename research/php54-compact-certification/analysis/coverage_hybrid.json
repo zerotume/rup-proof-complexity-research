@@ -1,0 +1,18 @@
+{
+ "shared_nodes": 1004,
+ "shared_index_bits": 10,
+ "bits": {
+  "kind": 10756,
+  "rep+perm": 29968,
+  "split_var": 12055,
+  "perm": 86796,
+  "edge_ref": 35833,
+  "literal": 4854,
+  "trace": 32412,
+  "shared_state": 60300
+ },
+ "total_bits": 272974,
+ "decimal_digits": 82174,
+ "records_list_overhead_bytes_estimate": 10756,
+ "every_split_node_has_nonempty_remaining_list": true
+}

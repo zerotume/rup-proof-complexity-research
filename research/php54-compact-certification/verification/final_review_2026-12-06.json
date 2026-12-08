@@ -1,0 +1,46 @@
+{
+ "record": "Sanitised machine-readable summary of Codex's final targeted independent review of v2.0.0-rc2 (2026-12-06), prepared by the author system for v2.0.0. Derivative of the reviewer's report; local paths, workspace names and raw logs omitted. Prose summary: docs/FINAL_REVIEW_SUMMARY.md.",
+ "reviewer": "Codex (OpenAI), independent AI review",
+ "date": "2026-12-06",
+ "reviewed_candidate": "v2.0.0-rc2",
+ "verdict": "PASS: ready for human-authorised release",
+ "mandatory_corrections": 0,
+ "new_material_defects": 0,
+ "not": ["human academic peer review", "a novelty determination", "a fresh upstream network observation", "a new comprehensive mathematical audit"],
+ "required_findings": {"N01_upstream_status": "resolved", "N02_malformed_axiom_lists": "resolved", "N03_informational_diagnostics": "resolved"},
+ "checks": {
+  "manifest_entries": 143,
+  "manifest_problems": 0,
+  "rc1_to_rc2": {"modified": 17, "added": 2, "removed": 0, "unchanged": 125},
+  "protected_files_identical": 88,
+  "lean_files_identical": "58/58",
+  "regression_tests_passed": 57,
+  "real_lean_fixture_tests_passed": 14,
+  "genuine_logs_accepted": 61,
+  "genuine_log_sets": [
+   {"build": "first independent audit, full", "modules": 26, "axiom_reports": 108, "negatives": 26},
+   {"build": "rc1 remediation, full", "modules": 29, "axiom_reports": 116, "negatives": 26},
+   {"build": "re-audit, selective", "modules": 6, "axiom_reports": 8, "negatives": 26}
+  ],
+  "independent_targeted_probes_expected_outcomes": 22,
+  "warning_pins_rederived_and_matched": {"warnings": 52, "modules": 14, "source_hashes_matched": 29},
+  "pdf_pages_inspected": 28,
+  "privacy_scan_matches": "6, all synthetic test paths",
+  "rc2_workspace_files_unchanged": 664
+ },
+ "reused_not_repeated": ["full and selective Lean builds", "integrated submission compilation and leanchecker", "Nanoda replays", "generation and reassembly", "numerical checks", "bibliography review"],
+ "non_blocking_residuals": {
+  "N04": "saved-log revalidation does not authenticate hashes stored in a supplied build report (documented)",
+  "N05": "--reuse-out output freshness is a timestamp heuristic (documented)",
+  "N06": "escape-compatibility sentence could distinguish D's compatibility from T's admissibility premise more explicitly; theorem unchanged",
+  "N07": "Nanoda recipe leaves the configuration filename and copy step implicit",
+  "TCB_wording": "erroneous generated data can also be a different valid encoding rather than necessarily being rejected; a sound checked bridge cannot prove a false proposition",
+  "parser_compatibility": "strict grammar and warning pins are tied to the pinned toolchain; different linter wording, positions, ordering, wrapping or toolchain behaviour can cause false rejection, requiring review rather than automatic relaxation"
+ },
+ "integrity_anchors_sha256": {
+  "rc2_manifest": "59085cbe7593ca52bbaf406130d96055823c100d26e3c36b00b03b9255a1e4aa",
+  "submitted_proof": "5d320dfb018db078c3fb66daad53cbe117fb38a8fa9a0944a31a0ea1a240320d",
+  "rc2_pdf": "22e57342adb37805ffbdc2e601e05293bc38180966e2709eba2a56e383c56fa8"
+ },
+ "preserved_history_counts": {"rc1_workspace": 1124, "reaudit_workspace": 349, "preparation_workspace": 850, "first_audit_workspace": 512, "reaudit_manifest": 347, "first_audit_manifest": 510, "rc1_candidate_manifest": 141, "original_public_manifest": 104, "frozen_v1.0.0": 279, "submission_audit": 465, "research_checkpoint": 633}
+}

@@ -1,0 +1,71 @@
+theorem PEqualNP.Outside.L_pcx_726.main_of_covered :
+  forall {W : Type 0} [inst._@.MaskCores.1670391373._hygCtx._hyg.3 : DecidableEq W] (iv : W → Nat)
+    (hinj : Function.Injective iv) (L0 : List W) (hL0 : (forall (v : W), Membership.mem L0 v))
+    {G : Set (PEqualNP.ProofComplexity.Clause W)} (D : Finset (PEqualNP.ProofComplexity.Literal W)),
+  (forall (t : PEqualNP.ProofComplexity.Literal W), Membership.mem D t → Eq (Prod.snd t) Bool.false) →
+  (forall (Cores : Finset (Finset (PEqualNP.ProofComplexity.Literal W))) (P : Prod Nat Nat → Prop) (K : Nat),
+  PEqualNP.Outside.L_pcx_726.Covered iv P L0 K (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)) → (forall (M : Prod Nat Nat),
+    P M → Or (PEqualNP.Outside.L_pcx_726.Direct G (PEqualNP.Outside.L_pcx_726.denP iv M))
+      (Or
+        (Exists
+          (fun (B : Finset (PEqualNP.ProofComplexity.Literal W)) =>
+          And (Membership.mem Cores B) (LE.le (SetLike.coe B) (PEqualNP.Outside.L_pcx_726.denP iv M))))
+        (PEqualNP.Outside.L_pcx_726.RobS G (OfNat.ofNat 0) (PEqualNP.Outside.L_pcx_726.denP iv M)))) →
+  (forall (T : Finset (PEqualNP.ProofComplexity.Literal W)),
+  LE.le T D → LE.le (Finset.card T) K → Or (PEqualNP.Outside.L_pcx_726.Direct G (SetLike.coe T))
+    (Or (Exists (fun (B : Finset (PEqualNP.ProofComplexity.Literal W)) => And (Membership.mem Cores B) (LE.le B T)))
+      (PEqualNP.Outside.L_pcx_726.RobS G (OfNat.ofNat 0) (SetLike.coe T))))) :=
+  _
+
+theorem PEqualNP.Outside.L_pcx_726.esc_of_covered :
+  forall {W : Type 0} [inst._@.MaskCores.3723359187._hygCtx._hyg.3 : DecidableEq W] (iv : W → Nat)
+    (hinj : Function.Injective iv) (L0 : List W) (hL0 : (forall (v : W), Membership.mem L0 v))
+    {G : Set (PEqualNP.ProofComplexity.Clause W)} (D : Finset (PEqualNP.ProofComplexity.Literal W))
+    (hD : (forall (t : PEqualNP.ProofComplexity.Literal W), Membership.mem D t → Eq (Prod.snd t) Bool.false))
+    (P : Prod Nat Nat → Prop) (bl : List (PEqualNP.ProofComplexity.Literal W)),
+  (forall (l : PEqualNP.ProofComplexity.Literal W), Membership.mem bl l → Eq (Prod.snd l) Bool.false) → (forall (n :
+      PEqualNP.ProofComplexity.Literal W) (hn : Membership.mem bl n) (k : Nat),
+  PEqualNP.Outside.L_pcx_726.Covered iv P (List.erase L0 (Prod.fst n)) k
+      (Prod.mk (PEqualNP.Outside.L_pcx_726.mP iv (PEqualNP.Outside.L_pcx_726.escRoot bl n))
+        (PEqualNP.Outside.L_pcx_726.mN iv (PEqualNP.Outside.L_pcx_726.escRoot bl n))) →
+  (forall (M : Prod Nat Nat),
+    P M → Or (PEqualNP.Outside.L_pcx_726.Direct G (PEqualNP.Outside.L_pcx_726.denP iv M))
+      (PEqualNP.Outside.L_pcx_726.RobS G (OfNat.ofNat 0) (PEqualNP.Outside.L_pcx_726.denP iv M))) →
+  (forall (T : Finset (PEqualNP.ProofComplexity.Literal W)),
+  LE.le T D → LE.le (Finset.card T) k → (forall (t : PEqualNP.ProofComplexity.Literal W),
+    Membership.mem T t → Not
+      (Membership.mem
+        (Max.max (SetLike.coe (Finset.erase (List.toFinset bl) n)) (Singleton.singleton (PEqualNP.Search.negLit n)))
+        (PEqualNP.Search.negLit t))) →
+  Or
+    (PEqualNP.Outside.L_pcx_726.Direct G
+      (Max.max
+        (Max.max (SetLike.coe (Finset.erase (List.toFinset bl) n)) (Singleton.singleton (PEqualNP.Search.negLit n)))
+        (SetLike.coe T)))
+    (PEqualNP.Outside.L_pcx_726.RobS G (OfNat.ofNat 0)
+      (Max.max
+        (Max.max (SetLike.coe (Finset.erase (List.toFinset bl) n)) (Singleton.singleton (PEqualNP.Search.negLit n)))
+        (SetLike.coe T))))) :=
+  _
+
+theorem PEqualNP.Outside.L_pcx_726.escAll_sound :
+  forall {W : Type 0} [inst._@.MaskCores.1972084117._hygCtx._hyg.3 : DecidableEq W] (iv : W → Nat)
+    (leaf : Prod Nat Nat → Prod Nat Nat → Bool) (step : Prod Nat Nat → Nat → Prod Nat Nat) (L0 : List W)
+    (K : Nat) (cores : List (List (PEqualNP.ProofComplexity.Literal W)))
+    (h : Eq (PEqualNP.Outside.L_pcx_726.escAllB iv leaf step L0 K cores) Bool.true)
+    (bl : List (PEqualNP.ProofComplexity.Literal W)) (a._@._internal._hyg.0 : Membership.mem cores bl)
+    (n : PEqualNP.ProofComplexity.Literal W),
+  Membership.mem bl n → PEqualNP.Outside.L_pcx_726.Covered iv
+    (fun (M : Prod Nat Nat) => Exists (fun (H : Prod Nat Nat) => Eq (leaf M H) Bool.true)) (List.erase L0 (Prod.fst n))
+    (HSub.hSub K (List.length bl))
+    (Prod.mk (PEqualNP.Outside.L_pcx_726.mP iv (PEqualNP.Outside.L_pcx_726.escRoot bl n))
+      (PEqualNP.Outside.L_pcx_726.mN iv (PEqualNP.Outside.L_pcx_726.escRoot bl n))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 3234 declarations with no errors

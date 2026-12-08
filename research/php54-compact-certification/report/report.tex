@@ -1,0 +1,974 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Compact Kernel-Verified RUP Certification (v2.0.0)},pdfauthor={Mizuho T.},pdfsubject={Research release v2.0.0},pdfkeywords={RUP, proof complexity, Lean, pigeonhole, certificate compression}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Rob}{\mathrm{Rob}}
+\newcommand{\Direct}{\mathrm{Direct}}
+\newcommand{\Sem}{\mathrm{Sem}}
+\newcommand{\RUP}{\mathrm{RUP}}
+\newcommand{\PHP}{\mathrm{PHP}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\status}[1]{\textsf{\small[#1]}}
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=3em
+
+\title{Compact Kernel-Verified RUP Certification:\\Default-Polarity Strategies, Escape Cores and Hybrid DAG Encoding\\[4pt]
+\large A case study in formal proof compression using PHP(5,4)}
+\author{Mizuho T.\ (Independent Researcher), with AI assistance\\
+\small Written by Claude (Anthropic) under the researcher's direction;\\
+\small independently audited by Codex (OpenAI).\\
+\small Contributions are itemised in Section~\ref{sec:provenance}. AI systems are not listed as authors.}
+\date{Release v2.0.0, December 2026 --- not peer-reviewed\\
+\small (follows research archive v1.0.0, which is unchanged)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A previously released Lean proof shows that no reverse-unit-propagation (RUP) refutation of the pigeonhole formula $\PHP(5,4)$ has length at most seven. It consisted of 245 modules; a conservative single-file consolidation measured 19{,}028{,}844 bytes, far above a 524{,}288-byte submission limit.
+
+We report how the same theorem was re-certified in a 240{,}440-byte file (79.14 times smaller than that consolidation), checked by the Lean~4 kernel with only the three standard axioms; the full modular theorem was also replayed by the independent checker Nanoda. Three ideas carry the reduction.
+\begin{enumerate}
+\item A sufficient condition for depth-$k$ robustness, \emph{Lemma R-cores}, stated for any clause set over a variable type with decidable equality and applicable, through its finite default cover, to formulas over a finite variable set. A fixed default polarity, clause-local forcing and a short list of exceptional literal sets with checked \emph{escapes} replace explicit adaptive strategy certificates by a canonical enumeration of literal sets. It is a different sufficient certificate condition for the same obligations, not a completeness result.
+\item A generic, kernel-verified checker for symmetry-reduced coverage DAGs. It uses verified unit-propagation traces and a shared-state table with strictly backward references.
+\item A hybrid encoding of the released 5{,}378-node coverage DAG. It stores state only at shared nodes, reconstructs all other states by symmetry, and recomputes leaf witnesses.
+\end{enumerate}
+We also record the failures that shaped the design, notably a linear-table verifier whose kernel memory grew with reduction steps, together with measurements, an independent AI audit, and the corrections that audit required. Measured with matching conventions, robustness sources shrank about 149-fold and coverage sources about 23-fold. The reduction concerns Lean source and certificate size; it says nothing about proof length in any proof system. The theorem proves the lower bound eight; it does not show that eight is optimal.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and motivation}
+
+\paragraph{The theorem.} For a CNF formula $F$, a \emph{RUP run} is a list of clauses, each derivable by reverse unit propagation from $F$ together with the earlier clauses. Its \emph{length} counts learned clauses, including the final empty clause. The PequalNP project~\cite{PNP} asks for Lean proofs of lower bounds on this length for small formulas. Pigeonhole formulas are the classical hard examples for resolution~\cite{Hak85}. The research archive v1.0.0~\cite{REL} (by Mizuho T., with AI assistance) proved:
+
+\begin{theorem}[\lean{PEqualNP.Outside.L\_pcx\_726}]
+There is no RUP run $\rho$ over $\PHP(5,4)$ with $\emptyset\in\rho$ and $|\rho|\le 7$.
+\end{theorem}
+
+This is a lower bound of eight for minimum-length RUP refutations of $\PHP(5,4)$. The best formal upper bound known to us is 24. The exact minimum is open.
+
+\paragraph{The obstacle.} The project's checker accepts exactly one added Lean file of at most 512~KiB (524{,}288 bytes), importing only Mathlib and the project's definitions, with no \texttt{native\_decide}, no custom axioms and strict textual rules. The released proof was a modular development with 161{,}489 occurrences of \texttt{decide +kernel}. Its conservative consolidation was 19.0~MB. Stripping comments and whitespace could not close a gap of 97\%.
+
+\paragraph{The research question.} The question was posed as a research problem rather than a packaging problem: can the \emph{information} needed to establish the same theorem be represented and verified much more compactly, without weakening the statement or the trusted base? Section~\ref{sec:provenance} records who posed it.
+
+\paragraph{Contributions of this study.}
+\begin{itemize}
+\item Lemma R-cores (Section~\ref{sec:rcores}): a sufficient condition for depth-$k$ robustness in terms of default literals, direct falsification, forcing and escape cores. Proved in Lean for any clause set over a variable type with decidable equality; its finite default-cover premise makes it applicable to formulas over a finite variable set. \status{LEAN}
+\item A verified bitmask layer for robustness witnesses and a verified enumeration of all literal sets up to a budget, split into composable chunks (Section~\ref{sec:masks}). \status{LEAN}
+\item A generic verifier for symmetry-reduced coverage DAGs with verified unit-propagation traces and shared-state references (Section~\ref{sec:coverage}). \status{LEAN}
+\item A hybrid DAG encoding of the released coverage certificate (Section~\ref{sec:hybrid}). \status{LEAN + NUMERIC}
+\item Kernel-cost measurements and negative results, including a failed verifier version (Sections~\ref{sec:experiments}--\ref{sec:failures}). \status{NUMERIC}
+\item The integrated proof, reproducible from deterministic generators and an assembler; an independent audit by a second AI system, including an independent-kernel replay with Nanoda; and the corrections that audit required (Section~\ref{sec:verification}).
+\end{itemize}
+
+{\sloppy \paragraph{Status labels.} Throughout, \status{LEAN} means kernel-checked with only \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}. \status{WRITTEN} means a written argument, not formalised. \status{NUMERIC} means computed or measured, not proved. \status{CONJ} marks a conjecture and \status{IDEA} a direction. No novelty is claimed for any individual technique; see Section~\ref{sec:related}.\par}
+
+%======================================================================
+\section{Formal setting and inherited foundations}\label{sec:setting}
+
+Let $W$ be a type of variables with decidable equality. A literal is a pair $(v,b)\in W\times\{\top,\bot\}$, and $\neg(v,b)=(v,\neg b)$. A clause is a finite set of literals, and a formula $G$ is a set of clauses. We use the PequalNP definitions without modification:
+\begin{itemize}
+\item $\mathrm{UPForces}(G,A,l)$: $l\in A$, or some $D\in G$ contains $l$ and every other literal $l'\in D$ has $\mathrm{UPForces}(G,A,\neg l')$;
+\item $\RUP(G,C)$: some $D\in G$ has all its literals' negations forced from $\neg C$;
+\item $\mathrm{IsRUPRun}(G,\rho)$, which is a list in reverse order of learning.
+\end{itemize}
+$\PHP(m,n)$ has variables $x_{p,h}$, one \emph{row} clause $\bigvee_h x_{p,h}$ per pigeon $p$, and \emph{collision} clauses $\neg x_{p,h}\vee\neg x_{q,h}$.
+
+\begin{definition}[robustness; maximedelboo, L\_meta\_9208]
+For literal sets: $U$ is \emph{closed} if every clause with all but one literal falsified by $U$ has its remaining literal in $U$; \emph{calm} if no clause is falsified by $U$; \emph{consistent} if $U$ has no complementary pair. Then
+\begin{align*}
+\Rob_0(S)&\iff \exists U\supseteq S\ \text{closed, calm, consistent},\\
+\Rob_{k+1}(S)&\iff \Rob_k(S)\wedge\forall m.\ \Rob_k(S\cup\{\neg m\})\vee\Rob_k(S\cup\{m\}).
+\end{align*}
+\end{definition}
+
+The inherited soundness lemma (\lean{robS\_sound}) says that if $\Rob_k(S)$ over $G$, then after any $k$ RUP-learned clauses a closed, calm, consistent superset of $S$ still exists. In particular $\Rob_k(\emptyset)$ excludes refutations with at most $k$ learned clauses before the empty clause (\lean{no\_short\_completion}).
+
+\begin{proposition}[robustness as decision-tree depth]\label{prop:tree}\status{WRITTEN}
+Call $S$ \emph{UP-refutable} if $\neg\Rob_0(S)$, i.e.\ no superset of $S$ is simultaneously closed, calm and consistent. Then $\neg\Rob_k(S)$ holds iff there is a binary decision tree of height at most $k$ whose internal nodes query literals $m$ (children $S\cup P\cup\{\neg m\}$, $S\cup P\cup\{m\}$ along path $P$) and whose leaf states $S\cup P$ are all UP-refutable in this sense.
+\end{proposition}
+\begin{proof}
+Classical induction on $k$. Negating the successor clause gives either $\neg\Rob_k(S)$ (a tree of height $\le k$) or a literal $m$ with both extensions non-robust at the predecessor depth (a root query with two subtrees). Conversely, a tree yields the negation by the same unfolding.
+\end{proof}
+
+Two qualifications matter. First, ``UP-refutable'' means exactly $\neg\Rob_0$; it is not the same as ``the unit-propagation closure is inconsistent'' or ``some clause of $G$ is falsified'' (for $G=\emptyset$ the set $\{p,\neg p\}$ is UP-refutable without any falsified clause, and if $G$ contains the empty clause, consistency alone is not enough). Second, the dual of the proposition is an \emph{adaptive} Delayer strategy surviving \emph{every} query tree of height $\le k$, not the existence of one tree with surviving leaves. The independent audit checked the proposition exhaustively on 512 formulas over two variables (24{,}576 comparisons); this supports, but does not prove, the written argument, which is not formalised.
+
+Robustness is thus a Delayer's ability to survive $k$ adaptive queries while every leaf keeps a closed, calm, consistent extension. That makes it a relative of Prover--Delayer games, of backdoor trees with a UP-refutable leaf class~\cite{SS08}, and of Kullmann's hardness measures (Section~\ref{sec:related}); these relations are explanatory, not proved identities. It is not identical to the generalised unit-propagation hierarchy $r_k$, which allows forced assignments to accumulate between nested queries.
+
+\paragraph{Inherited versus local lemmas.} The inherited module \lean{SourceRobustness} holds the verbatim generic section of L\_meta\_9208 (including \lean{up\_dom}, \lean{rup\_dom} and strategy-level symmetry transport) followed by local v1.0.0 additions under the same namespace: robustness-level domination \lean{rob\_formula\_dom}, \lean{rob\_learn} and arbitrary-bijection robustness transport. The namespace is historical and is not an authorship label (Section~\ref{sec:provenance}).
+
+\paragraph{The inherited reduction.} The v1.0.0 proof follows the first-clause robustness strategy of L\_meta\_9208, applied at depth five. Write $\mathrm{Cat}$ for a catalog of clauses closed under the grid symmetries $S_5\times S_4$. Claude's earlier mechanization \lean{AuditGlue.php54\_ge8\_conditional} proves: if
+\begin{enumerate}[label=(\roman*)]
+\item $\Rob_5(\emptyset)$ over $\PHP(5,4)$ (\emph{base});
+\item every non-tautological RUP clause of $\PHP(5,4)$ contains a member of $\mathrm{Cat}$ (\emph{coverage});
+\item $\Rob_5(\emptyset)$ over $\PHP(5,4)\cup\{M\}$ for every $M\in\mathrm{Cat}$ (\emph{catalog robustness});
+\end{enumerate}
+then no RUP refutation of length $\le 7$ exists.
+
+The catalog is the orbit closure of eleven representatives: two original clauses of $\PHP(5,4)$, one first learned clause $L_1$, and eight further representatives $D_2,\dots,D_9$. By orbit transport (\lean{orbit\_rob}), (iii) reduces to the eleven representatives. The originals reduce to (i).
+
+%======================================================================
+\section{The original certificate architecture and its limits}\label{sec:original}
+
+The released proof certified (i) and (iii) by explicit strategy DAGs: per state, a chosen polarity for every queried literal and a witness set for every leaf. That accounted for 2{,}042 robustness nodes and 13{,}347{,}397 bytes of generated Lean in ten module families (13{,}248{,}262 bytes after converting CRLF to LF). Two families dominate: $D_6$ (4.04~MB) and $D_7$ (3.41~MB), LF-normalised. Coverage (ii) was a 5{,}378-node DAG of $\Sem$ facts with grid symmetries on its edges, 2{,}988{,}113 bytes (2{,}936{,}990 LF-normalised). Section~\ref{sec:sizes} compares these with the new sources under matching conventions.
+
+A size breakdown of the consolidated file \status{NUMERIC}:
+
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+robustness DAG node proofs & 55.4\%\\
+assumption/witness \texttt{Finset} data & 22.4\%\\
+coverage $\Sem$ nodes & 12.0\%\\
+coverage clause/list data & 8.9\%\\
+everything else & $<1.3\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Overlapping overheads: \texttt{(by decide +kernel)} text 15.7\%, per-declaration options 14.4\%, literal tuples 15.4\%. Most of the size is \emph{explicit strategy and witness data stated as Lean propositions}, each checked by its own small kernel computation.
+
+%======================================================================
+\section{Default-polarity robustness}\label{sec:default}
+
+Fix a \emph{default set} $L$: a finite set of literals containing exactly one polarity of each variable. Write $\Direct(X)$ for ``$X$ falsifies every literal of some clause of $G$''. The following are \status{LEAN} (\lean{theory/RCores.lean}).
+
+\begin{lemma}[F1, forcing: \lean{rob\_forced}]
+If a clause $D\in G$ contains $l$ and every other literal of $D$ is falsified by $X$, then $\Rob_k(X)\Rightarrow\Rob_k(X\cup\{l\})$.
+\end{lemma}
+
+\begin{lemma}[F2, direct falsification forces: \lean{forced\_of\_direct}]
+If $\Direct(X\cup\{x\})$ and $\neg\Direct(X)$, then some clause forces $\neg x$ from $X$ in the sense of F1.
+\end{lemma}
+
+\begin{lemma}[A, defaults with excusal: \lean{rob\_defaults\_direct}]\label{lem:A}
+Let $\neg\Direct(S)$. Suppose every $T\subseteq L$ with $|T|\le k$ whose literals are not contradicted by $S$ satisfies $\Direct(S\cup T)\vee\Rob_0(S\cup T)$. Then $\Rob_k(S)$.
+\end{lemma}
+
+\paragraph{Why it works.} The Delayer answers a query $m$ as follows:
+\begin{itemize}
+\item if $m$ or $\neg m$ is already present, the answer is free;
+\item if one polarity would directly falsify a clause, the other polarity is forced (F2, then F1), so it costs nothing;
+\item otherwise the Delayer plays the default.
+\end{itemize}
+Every state reached is $S$ plus a set of at most $k$ defaults, up to forced literals. The hypothesis therefore needs to be checked only for \emph{sets}, in any canonical order, rather than for a DAG of order-dependent states.
+
+\paragraph{Explicit versus implicit strategies.} Figure~\ref{fig:explicit} contrasts the two representations. The explicit certificate stores, for each state, the chosen answer and its witness. The implicit one stores nothing per state: the strategy is a \emph{rule} (default, forced, or escape), and the theorem proves that the rule wins once the finite set-indexed conditions hold.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\small, node distance=6mm,
+  st/.style={draw,rounded corners=2pt,minimum width=9mm,minimum height=5mm,inner sep=1pt},
+  wt/.style={draw,fill=black!8,minimum width=5mm,minimum height=3.5mm,inner sep=1pt,font=\scriptsize}]
+\begin{scope}
+\node[st] (r) {$\emptyset$};
+\node[st,below left=7mm and 9mm of r] (a) {$\neg x_1$};
+\node[st,below right=7mm and 9mm of r] (b) {$\neg x_2$};
+\node[st,below left=7mm and 1mm of a] (a1) {$\cdot$};
+\node[st,below right=7mm and 1mm of a] (a2) {$\cdot$};
+\node[st,below left=7mm and 1mm of b] (b1) {$\cdot$};
+\node[st,below right=7mm and 1mm of b] (b2) {$\cdot$};
+\foreach \u/\v in {r/a,r/b,a/a1,a/a2,b/b1,b/b2} \draw[-{Stealth}] (\u)--(\v);
+\foreach \x in {a1,a2,b1,b2} \node[wt,below=2mm of \x] {$U$};
+\node[align=center,below=14mm of r,yshift=-16mm] {\textbf{explicit}: every state, answer\\and witness stored as data};
+\end{scope}
+\begin{scope}[xshift=78mm]
+\node[draw,rounded corners,align=left,inner sep=3pt] (rule) {\textbf{rule} at state $S$, query $m$:\\
+1.\ present $\Rightarrow$ free\\
+2.\ one side direct $\Rightarrow$ forced (F1, F2)\\
+3.\ default $n$ completes core $B$ $\Rightarrow$ escape $\neg n$\\
+4.\ otherwise default};
+\node[draw,rounded corners,below=4mm of rule,align=left,inner sep=3pt] (data) {\textbf{data}: default polarity $L$; core list\\(72 sets for $\PHP(5,4)$ + catalog)};
+\node[draw,rounded corners,below=4mm of data,align=left,inner sep=3pt] (chk) {\textbf{check}: all $T\subseteq L$, $|T|\le K$, in\\canonical order (21{,}700 sets), plus escapes};
+\node[align=center,below=3mm of chk] {\textbf{implicit}: Lemma R-cores proves\\the rule wins};
+\end{scope}
+\end{tikzpicture}
+\caption{Explicit strategy certificates versus the implicit default-polarity strategy.}\label{fig:explicit}
+\end{figure}
+
+\paragraph{The first attempt failed, informatively.} The simplest default lemma (\lean{rob\_of\_defaults}) asks that \emph{every} set of at most $k$ defaults keep a level-0 witness. It is sound, but for $\PHP(5,4)$ with all-negative defaults exactly 85 sets fail: the five fully negated rows and the 80 five-sets containing one \status{NUMERIC}. They are exactly the directly falsifying sets, and this observation led to the excusal by $\Direct$ in Lemma~\ref{lem:A}. More generally:
+
+\begin{proposition}[no fixed default without excusal]\status{WRITTEN}
+For $\PHP(m,n)$ with $m>n\ge2$ and budget $K\ge n$, no default polarity makes every set of at most $K$ defaults conflict-free. If some row has only negative defaults, its $n$ negations falsify the row clause. Otherwise every row has a positive default, and by the pigeonhole principle two of them share a column, falsifying a collision clause (this uses $K\ge2$, implied by $K\ge n\ge2$).
+\end{proposition}
+The argument is written only, under the stated restrictions $m>n\ge2$ and $K\ge n$; the independent audit found it valid. It is not formalised.
+
+%======================================================================
+\section{R-cores and escape strategies}\label{sec:rcores}
+
+Lemma~\ref{lem:A} sufficed for the base formula and for five catalog formulas ($L_1$, $D_2$--$D_5$): 0 conflicting non-excused sets out of 21{,}700. For $D_6$, $D_7$, $D_8$ and $D_9$, 28, 28, 16 and 6 sets respectively are conflicting under unit propagation but not directly falsifying \status{NUMERIC}. For these formulas the fixed default strategy loses. Two further negative findings \status{NUMERIC}:
+\begin{itemize}
+\item Repairing only the last step is not enough. For $D_6$ the state $\{\neg x_{00},\neg x_{01},\neg x_{10},\neg x_{11}\}$ has both polarities of $x_{02}$ conflicting, so a correct strategy must deviate at depth $\ge2$.
+\item In a historical search over $20+190$ alternative polarities, no fixed default with at most two positive variables worked. This is numerical evidence only; it was inspected but not rerun by the audit, and it is not a formal classification.
+\end{itemize}
+
+\begin{definition}[cores, escapes]
+A \emph{core} is a non-empty set $B\subseteq L$ of default literals. For $n\in B$, its \emph{escape root} is $R_{B,n}=(B\setminus\{n\})\cup\{\neg n\}$.
+\end{definition}
+
+\begin{theorem}[Lemma R-cores: \lean{rob\_cores}, \lean{rob\_cores\_root}]\label{thm:rcores}\status{LEAN}
+Let $L$ be a default set, $\mathcal B$ a finite family of cores and $K$ a budget. Assume:
+\begin{description}
+\item[(Esc)] for every $B\in\mathcal B$, $n\in B$ and $T\subseteq L$ with $|T|+|B|\le K$ whose literals are not contradicted by $R_{B,n}$: $\Direct(R_{B,n}\cup T)\vee\Rob_0(R_{B,n}\cup T)$.
+\end{description}
+Let $S\subseteq L$ with $|S|+k\le K$, $\neg\Direct(S)$, and no core contained in $S$, and assume:
+\begin{description}
+\item[(H1)] for every $T\subseteq L$ with $|T|\le k$: $\Direct(S\cup T)$, or some core is contained in $S\cup T$, or $\Rob_0(S\cup T)$.
+\end{description}
+Then $\Rob_k(S)$. In particular (root form), if $\neg\Direct(\emptyset)$, every core is non-empty, and (H1) holds at $S=\emptyset$, $k=K$, then $\Rob_K(\emptyset)$.
+\end{theorem}
+
+\paragraph{Proof idea.} Induction on $k$. The Delayer follows the rule of Section~\ref{sec:default}, with one addition. If answering a query at a state $S$ (current depth $k\ge1$, $|S|+k\le K$) with the default $n$ would complete a core $B$, so that $B\setminus\{n\}\subseteq S$ and $n\notin S$, the Delayer answers $\neg n$ instead (Figure~\ref{fig:escape}). The new state $S'=S\cup\{\neg n\}$ equals $R_{B,n}\cup D$, where $D=S\setminus(B\setminus\{n\})$ are the \emph{residual defaults}. The budget accounting is:
+\begin{itemize}
+\item the query consumes one unit of depth, so robustness is needed at the predecessor depth $k-1$;
+\item the erased core $B\setminus\{n\}$ has $|B|-1$ literals and lies in $S$, so $|D|=|S|-(|B|-1)$;
+\item hence $|D|+(k-1)\le K-|B|$.
+\end{itemize}
+Lemma~\ref{lem:A} at depth $k-1$ with root $R_{B,n}\cup D$ needs, for every admissible $T\subseteq L$ with $|T|\le k-1$, that $\Direct\vee\Rob_0$ holds at $R_{B,n}\cup D\cup T$. This is (Esc) applied to the set $D\cup T$: the residual defaults are charged against the budget, and $|D\cup T|+|B|\le|D|+(k-1)+|B|\le K$. Compatibility of $D\cup T$ with $R_{B,n}$ follows from the no-complement property of $L$ and from $n\notin S$. Lemma~A then gives $\Rob_{k-1}(S')$, which is what the escape branch requires. Ordinary default branches use the induction hypothesis at $S\cup\{n\}$. This is exactly the Lean induction (\lean{Finset.card\_erase\_add\_one}, \lean{Finset.card\_union\_le}).
+
+\emph{Correction.} Earlier versions of this report printed $|S\setminus(B\setminus\{n\})|+k\le K-|B|$. That inequality is false (for $K=k=1$, $S=\emptyset$, a singleton core and $G=\emptyset$ all premises hold but it reads $1\le0$); the independent audit found the error. The Lean theorem and proof never used it and are unchanged.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+  st/.style={draw,rounded corners=2pt,align=center,inner sep=3pt}]
+\node[st] (s) {state $S\subseteq L$, depth $k$\\$|S|+k\le K$, $B\setminus\{n\}\subseteq S$};
+\node[st,right=16mm of s,fill=red!10] (bad) {$S\cup\{n\}\supseteq B$\\(core completed)};
+\node[st,below=14mm of bad,fill=green!10] (esc) {$S\cup\{\neg n\}=R_{B,n}\cup D$\\$D=S\setminus(B\setminus\{n\})$};
+\node[st,right=10mm of esc] (lemA) {Lemma A, depth $k-1$,\\root $R_{B,n}\cup D$:\\$|D|+(k-1)\le K-|B|$};
+\node[st,below=8mm of lemA,font=\footnotesize] (escT) {(Esc) applied to $D\cup T$,\\$|T|\le k-1$, so $|D\cup T|+|B|\le K$};
+\draw[->,dashed] (s) -- node[above]{default $n$} (bad);
+\draw[->] (s) |- node[pos=0.75,below]{escape: answer $\neg n$} (esc);
+\draw[->] (esc) -- (lemA);
+\draw[->] (escT) -- node[right,font=\footnotesize]{premises} (lemA);
+\node[above=3mm of s,align=center,font=\footnotesize] {other queries: free, forced\\or default, as in Lemma A};
+\end{tikzpicture}
+\caption{The escape rule: deviate from the default exactly where a core would be completed. The deviation is certified at the predecessor depth $k-1$ by a default-polarity check at the escape root extended by the residual defaults $D$, whose size is charged against the budget.}\label{fig:escape}
+\end{figure}
+
+\paragraph{What is checked for $\PHP(5,4)$.}
+\begin{itemize}
+\item Defaults are all negative literals, and $K=5$.
+\item For each of the ten formulas, (H1) is checked on the $\sum_{j\le5}\binom{20}{j}=21{,}700$ sets (including the empty set; 85 are directly falsifying).
+\item The core lists contain 72 \emph{formula-labelled core occurrences}: $D_6$ and $D_7$ have 24 of size five and one of size four each, the latter being $\{\neg x_{00},\neg x_{01},\neg x_{10},\neg x_{11}\}$ for both; $D_8$ has 16 and $D_9$ has 6. These are not necessarily 72 distinct assignments across formulas.
+\item 358 escape enumerations, one per core/literal pair (the sum of the core sizes), check (Esc). They have 510 leaves in total, counting all allowed extra-default choices, including overlaps with root defaults.
+\item The independent audit re-checked all of these counts and every escape with its own literal-set unit-propagation implementation, not with this package's bitmask model.
+\item A deterministic procedure finds cores: enumerate sets in size-then-lexicographic order, and for each conflicting, non-excused set take the first subset whose escapes pass. This procedure is untrusted; Lean re-checks every escape \status{LEAN}.
+\end{itemize}
+
+\paragraph{R-cores are not UNSAT cores.} An R-core is a \emph{partial assignment} made of default literals at which a fixed strategy fails. It is not a set of clauses, it says nothing about satisfiability, and it need not be minimal. It is always paired with an escape obligation about a flipped assignment. Its nearest relatives are failed-literal sets and deviations from a phase heuristic, not minimal unsatisfiable subsets or learned conflict clauses. This comparison is an analogy only.
+
+\paragraph{Scope and limitations.}
+\begin{itemize}
+\item \emph{Signature versus applicability.} The theorem is polymorphic in a variable type $W$ with decidable equality and in a clause set $G$ (which may be infinite; clauses are finite). Its premises, however, require a \emph{finite} default set $L$ containing one polarity of \emph{every} variable. A finite $L$ covering every variable forces $W$ to be finite. So R-cores applies non-vacuously exactly to formulas over a finite variable set; the ``any type'' signature is not a statement about infinite-variable formulas. F1 and F2 need no cover and hold for arbitrary $W$ and $G$.
+\item Escapes are one level deep: an escape root may not itself use cores. An empty core family is allowed; cores larger than $K$ are unreachable.
+\item The bitmask bridge used for $\PHP(5,4)$ fixes negative defaults; a mixed-polarity bridge is not supplied.
+\item Nothing is proved about the size of core families in general. Whether core families stay small for $\PHP(m,m{-}1)$ is open \status{CONJ}.
+\end{itemize}
+
+\paragraph{Certificate equivalence, and what does not follow.} R-cores supplies a \emph{different sufficient certificate condition} establishing the same robustness obligations as the explicit strategy DAGs of v1.0.0. No converse is known: nothing shows that every explicit strategy admits a comparably small core family. Nothing here implies polynomial-size certificates in general, polynomial verification complexity, improved asymptotic RUP lower bounds, a stronger bound for $\PHP(5,4)$, or anything about P versus NP.
+
+\paragraph{Examples beyond PHP.} No other formula family was certified in this study. The definitions and the theorem apply unchanged to any CNF over a finite variable set (Section~\ref{sec:general}), but we report no worked non-PHP instance. We do not present an analogy as a generalisation.
+
+%======================================================================
+\section{Verified computational representation}\label{sec:masks}
+
+\paragraph{Strategy representation.} The information is split as follows:
+\begin{itemize}
+\item \emph{Explicit data}: the default polarity, the core list, and nothing per state.
+\item \emph{Recovered by computation}: the enumeration of sets, the level-0 witnesses (proposed by untrusted unit propagation, then checked), and the direct-falsification tests.
+\item \emph{Generic reasoning}: Lemma R-cores and the enumeration soundness theorem.
+\item \emph{Certified per instance}: that the enumeration returns \texttt{true} for each formula, plus the escapes.
+\end{itemize}
+
+\paragraph{Masks.} A literal set over $W$ is a pair $(P,N)$ of natural numbers via an injective index $\iota:W\to\mathbb N$: bit $\iota(v)$ of $P$ (resp.\ $N$) stands for $(v,\top)$ (resp.\ $(v,\bot)$). All operations are primitive \lean{Nat} functions such as \lean{Nat.land}, \lean{Nat.lor} and shifts, so \texttt{decide +kernel} evaluates them with the kernel's native arbitrary-precision arithmetic. The soundness lemmas relate them exactly to the decoded literal sets:
+\begin{itemize}
+\item \lean{clauseP\_sound}: per-clause closure and non-falsification of a witness;
+\item \lean{rob0\_of\_goods}: a consistent witness containing $S$ with every clause good gives $\Rob_0(S)$;
+\item \lean{falsB\_sound}: direct falsification;
+\item \lean{denP\_extend}, \lean{denP\_masks}: decoding commutes with extension and encoding.
+\end{itemize}
+
+\paragraph{Enumeration.} The function \lean{enum} recursively includes or skips each variable of a list up to budget $k$, and evaluates a Bool leaf test with an \emph{untrusted hint} threaded through: the proposed witness. Its theorem \lean{covered\_of\_enum} says acceptance implies the leaf property at $S\cup\neg V$ for \emph{every} variable set $V$ in the list with $|V|\le k$, including $V=\emptyset$, whatever the hint function. \lean{covered\_cons} combines chunks, so the 21{,}700-set enumeration is split into 19 (base) or 39 (catalog) kernel declarations. The bridges \lean{main\_of\_covered}, \lean{esc\_of\_covered} and \lean{escAll\_sound} produce (H1) and (Esc).
+
+\paragraph{PHP-specific acceleration.}
+\begin{itemize}
+\item The index is $\iota(p,h)=4p+h$.
+\item A witness is checked against all ten collision constraints of a hole at once by comparing the positive mask with its shifts by $4,8,12,16$ (\lean{coll\_good}).
+\item Row clauses are checked from a table.
+\end{itemize}
+This brought the per-leaf kernel cost from about 34~ms and 3~MiB (generic pair masks) to about 2~ms and 0.18~MiB \status{NUMERIC}. The PHP code is isolated in \lean{php54/PHPFast.lean} and \lean{PHPCat.lean}.
+
+\paragraph{Semantic bridge.} The final theorem uses only upstream \lean{PHP}, \lean{IsRUP}, \lean{IsRUPRun}, \lean{UPForces} and \lean{negLit}. This study's copy of $\Rob$ is proved equivalent to the release's at every depth (\lean{robS\_iff}, by induction), and the catalog is proved equal to $\{L_1\}\cup\{D_2,\dots,D_9\}\cup\text{originals}$ by kernel evaluation (\lean{reps\_split}).
+
+%======================================================================
+\section{Generic coverage verification}\label{sec:coverage}
+
+\paragraph{Semantics (inherited).} $\Sem(G,\mathrm{Cat},R,A)$ states that every non-tautological, inclusion-minimal RUP clause $C$ with $A\subseteq C\subseteq A\cup\mathrm{lits}(R)$ contains a member of $\mathrm{Cat}$. The released rules are:
+\begin{itemize}
+\item \emph{split} on a variable, into skip, negative and positive;
+\item \emph{redundant}: a literal of $A$ is forced by the others, so $A$ cannot be minimal;
+\item \emph{sub-hit}: some catalog clause is contained in $A$;
+\item \emph{leaf}: $A$ is not RUP and $R=\emptyset$;
+\item \emph{rename}: by a permutation preserving $G$ and $\mathrm{Cat}$.
+\end{itemize}
+The root fact $\Sem(G,\mathrm{Cat},\text{all variables},\emptyset)$ yields coverage (\lean{semantic\_catalog\_cover}).
+
+\paragraph{New generic lemmas} (\lean{tools/CovGeneric.lean}) \status{LEAN}:
+\begin{itemize}
+\item \emph{bit-permutation transport} (\lean{pmA\_testBit}, \lean{decC\_act}, \lean{remL\_act}): applying a target table to masks equals renaming the decoded clause and remaining set;
+\item $\Sem$ is \emph{antitone} in the remaining set (\lean{sem\_sub}), so splits may choose any variable and remaining lists may be handled as bit sets;
+\item mask-level versions of every rule with Bool side conditions;
+\item \emph{UP traces} (\lean{stepU\_sound}, \lean{runTr\_sound}): a step names a clause and a literal; it is accepted only if the literal is in the clause and all other literals are already false. Acceptance preserves the invariant ``every literal is \lean{UPForces}-derivable from $X$''.
+\end{itemize}
+
+\paragraph{Interface.} \lean{CovSpec} bundles:
+\begin{itemize}
+\item the number of variables $n$;
+\item the radices for decoding records;
+\item a symmetry decoder \lean{sym : Nat -> Option (List Nat)};
+\item catalog masks, UP clause masks, a Bool leaf test, and the shared-state table.
+\end{itemize}
+\lean{CovOK} collects the instance obligations, proved once:
+\begin{enumerate}
+\item the index is a bijection onto $[0,n)$ covering the variable list;
+\item every symmetry code yields the target table of a permutation preserving $G$ and preserving $\mathrm{Cat}$ in both directions;
+\item catalog masks decode into $\mathrm{Cat}$;
+\item UP masks decode to clauses of $G$;
+\item the leaf test implies $\neg\RUP$.
+\end{enumerate}
+
+\paragraph{Checking.} \lean{chk} reads one record stream per table entry (Section~\ref{sec:hybrid}). On a split it reconstructs the three child states by bit permutation and continues inline, or compares with a table entry $i<j$. \lean{chkSeg} runs entries in order.
+
+\paragraph{Soundness.} Let $\mathrm{TblOK}(j)$ say that every table entry below $j$ satisfies $\Sem$. Then \lean{chk\_sound}: if $\mathrm{TblOK}(j)$ holds and the stream of entry $j$ is accepted, entry $j$ satisfies $\Sem$. Chunks compose: \lean{seg\_sound} proves $\mathrm{TblOK}(j)\to\mathrm{TblOK}(j+c)$, and \lean{cov\_root}/\lean{cov\_catalog} conclude coverage when the last entry is the root (empty clause, all variables). Why an accepted certificate implies coverage:
+\begin{itemize}
+\item every record kind is the mask image of an inherited rule;
+\item symmetry edges are justified by a permutation that \lean{CovOK} proves admissible;
+\item a reference may only cite a strictly earlier, already justified entry, so cycles and forward or self references are rejected syntactically;
+\item recursion is on explicit fuel, so termination is structural, and malformed certificate data can only make the Boolean check fail.
+\end{itemize}
+The last point is a property of the verified checker. It does not extend to the surrounding engineering tools, which can select the wrong statement or misreport a result (Appendix~\ref{app:tcb}).
+
+\paragraph{Scope of the coverage checker.} Soundness under \lean{CovOK} is generic, but \lean{CovOK} itself requires an exhaustive, finite variable list and an index bijection onto $[0,n)$. The executable encoding has fixed field widths (five-bit fields in the symmetry tables) and fixed trace fuel (16 steps), so larger instances may need a different format. Completeness, and representability for arbitrary $n$, are not claimed; unused high bits and duplicate encodings are interpreted by the decoder, and no uniqueness of encodings is claimed.
+
+\paragraph{Representation change.} For the submission, \lean{CovSpec} and \lean{CovOK} were changed from Lean \texttt{structure}s to a nine-component product type and an eight-part conjunction, because the project's rules send files with their own data types to human review. Codex's audit proved kernel-checked round trips between the two \lean{CovSpec} forms, and the equivalence of the two \lean{CovOK} forms, in separate audit modules \status{LEAN, external}.
+
+%======================================================================
+\section{Hybrid DAG certificate encoding}\label{sec:hybrid}
+
+The released coverage DAG has 5{,}378 nodes:
+
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+split & 2{,}411\\
+catalog hit & 1{,}873\\
+redundant & 809\\
+leaf & 285\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It has 726 distinct permutation pairs, and 1{,}004 nodes have in-degree at least two. The encoding (Figure~\ref{fig:hybrid}) works as follows:
+\begin{itemize}
+\item The table holds the 1{,}004 shared states plus the root (1{,}005 entries), in blocks of 32, so a lookup takes at most 64 kernel steps.
+\item Each entry owns a record stream: its inline subtree in DFS preorder. Single-parent children (4{,}373 nodes) carry no state; it is reconstructed by applying the edge symmetry to the parent state.
+\item A split edge holds a symmetry code and either an \emph{inline} flag or a table index that must be smaller than the current entry; the reconstructed state must equal the stored one.
+\item Leaves store nothing: the trusted checker re-verifies a witness proposed by untrusted propagation.
+\item Redundancy nodes store a literal and a base-4096 trace.
+\item Symmetry codes index a 90-entry pigeon table and a 24-entry hole table. Entries hold $4\cdot\pi(p)$ in 5-bit fields so that no division is needed. The tables are checked once.
+\end{itemize}
+Every released node is checked exactly once; nothing is searched again.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+  tb/.style={draw,fill=blue!8,minimum width=9mm,minimum height=6mm},
+  inl/.style={draw,circle,inner sep=1.2pt,minimum size=4mm}]
+\foreach \i/\lab in {0/{$e_0$},1/{$e_1$},2/{$e_2$},3/{$\cdots$},4/{$e_j$},5/{$\cdots$}}
+  \node[tb,minimum width=16mm] (t\i) at (16mm*\i,0) {\lab};
+\node[tb,minimum width=16mm,fill=blue!20] (tr) at (16mm*6,0) {root};
+\node[left=2mm of t0,align=right,font=\footnotesize] {shared-state\\table};
+% inline subtree of entry e_j
+\node[inl] (a) at (64mm,-14mm) {};
+\node[inl] (b) at (52mm,-26mm) {}; \node[inl] (c) at (76mm,-26mm) {}; \node[inl] (d) at (64mm,-26mm) {};
+\node[inl] (b1) at (46mm,-38mm) {}; \node[inl,fill=black!15] (b2) at (58mm,-38mm) {};
+\draw[->] (t4) -- (a);
+\draw[->] (a) -- node[above left,font=\scriptsize,inner sep=1pt]{$\sigma_1$} (b);
+\draw[->] (a) -- node[right,font=\scriptsize,inner sep=1pt]{$\sigma_2$} (d);
+\draw[->] (a) -- node[above right,font=\scriptsize,inner sep=1pt]{$\sigma_3$} (c);
+\draw[->] (b) -- (b1); \draw[->] (b) -- (b2);
+\draw[->,dashed,red!70!black] (c) .. controls (100mm,-20mm) and (40mm,12mm) .. node[pos=0.1,right,font=\scriptsize]{ref $i<j$} (t1.north);
+\draw[->,dashed,red!70!black] (b1) .. controls (30mm,-30mm) .. node[pos=0.35,left,font=\scriptsize]{ref} (t2.south);
+\node[right=1mm of b2,font=\scriptsize] {leaf: witness recomputed};
+\node[below=1mm of d,font=\scriptsize] {redundant: trace};
+\node[align=left,font=\footnotesize,text width=125mm] at (48mm,-52mm) {Entry $j$'s stream is its inline subtree in preorder. Inline children carry no state (it is the edge symmetry $\sigma$ applied to the parent). A reference must name an earlier entry $i<j$, whose stored state must equal the reconstructed one. Checking entries in order establishes $\mathrm{TblOK}(j)$ inductively.};
+\end{tikzpicture}
+\caption{Hybrid DAG encoding: shared states stored once, everything else reconstructed.}\label{fig:hybrid}
+\end{figure}
+
+\paragraph{Comparison} \status{NUMERIC}:
+
+\begin{center}\small
+\begin{tabular}{lrl}
+\toprule
+representation & size & remark\\
+\midrule
+released per-node Lean terms & 2{,}936{,}990 B & LF-normalised; one \texttt{decide} per fact\\
+fixed-width records, state per node & 178{,}677 digits & 593{,}550 bits\\
+full tree expansion & 942{,}154 visits & rejected (time)\\
+hybrid (design estimate) & 82{,}174 digits & 272{,}974 bits\\
+hybrid (implemented) & \textbf{74{,}458 digits} & records 60{,}313 + table 14{,}145\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 74{,}458 digits are the decimal digits of the records (60{,}313) and the table (14{,}145) only; they exclude punctuation, the verifier, the symmetry tables and the Lean scaffolding, so they are \emph{not} the size of the coverage certificate package. The generated certificate source \lean{CovMain} is 88{,}957 bytes (physical). With verifier and instance the coverage side is 131{,}172 bytes; it was 129{,}433 bytes before the Step-4 compliance change to plain definitions. Trade-offs:
+\begin{itemize}
+\item Storing state at every node simplifies the checker but doubles the data.
+\item Tree expansion removes the table but multiplies the work.
+\item A linear table is simpler but was infeasible under the kernel's memory behaviour (Section~\ref{sec:failures}).
+\item Stored witnesses would avoid recomputation at a cost of space.
+\end{itemize}
+
+%======================================================================
+\section{The PHP(5,4) application}\label{sec:php}
+
+Figure~\ref{fig:chain} shows the complete dependency chain. The table below lists provenance per component.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,node distance=5mm,
+  inh/.style={draw,rounded corners=2pt,fill=black!7,align=center,inner sep=2.5pt},
+  new/.style={draw,rounded corners=2pt,fill=blue!8,align=center,inner sep=2.5pt},
+  cert/.style={draw,rounded corners=2pt,fill=orange!15,align=center,inner sep=2.5pt}]
+\node[inh] (defs) {PequalNP definitions\\PHP, IsRUP, IsRUPRun};
+\node[inh,right=6mm of defs] (rob) {robustness theory\\L\_meta\_9208};
+\node[new,right=6mm of rob] (rc) {Lemma R-cores\\+ mask layer};
+\node[new,right=6mm of rc] (cov) {coverage verifier\\(generic)};
+\node[cert,below=9mm of rc,xshift=-18mm] (base) {base: $\Rob_5(\emptyset)$\\21{,}700 sets};
+\node[cert,right=4mm of base] (cat) {$L_1, D_2..D_9$: $\Rob_5$\\+72 cores, 358 escapes};
+\node[cert,right=4mm of cat] (cv) {coverage of $\mathrm{OrbitCat}(\mathrm{reps})$\\5{,}378-node DAG};
+\node[new,below=8mm of cat] (glue) {\lean{reps\_split}, \lean{robS\_iff}, \lean{orbit\_rob}};
+\node[inh,below=6mm of glue] (red) {reduction \lean{php54\_ge8\_conditional}\\(L\_meta\_9208 strategy; mechanized by Claude)};
+\node[draw,thick,rounded corners,below=6mm of red,align=center] (thm) {no RUP refutation of $\PHP(5,4)$ of length $\le7$};
+\draw[->] (rob) -- (rc); \draw[->] (defs) |- (base); \draw[->] (rc) -- (base); \draw[->] (rc) -- (cat);
+\draw[->] (cov) -- (cv); \draw[->] (base) -- (glue); \draw[->] (cat) -- (glue); \draw[->] (cv) -- (glue);
+\draw[->] (glue) -- (red); \draw[->] (red) -- (thm); \draw[->] (base.south) |- (red.west);
+\matrix[below=4mm of thm,column sep=1mm] {
+\node[inh]{inherited}; & \node[new]{new in this study}; & \node[cert]{kernel-computed certificate\\(generated, untrusted data)};\\};
+\end{tikzpicture}
+\caption{Proof dependency chain of the compact certification.}\label{fig:chain}
+\end{figure}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lXr}
+\toprule
+component & content & physical bytes\\
+\midrule
+inherited support (7 modules) & robustness theory, coverage semantics, renaming, orbits, reduction & 89{,}098\\
+R-cores + masks (generic) & \lean{RobDefs}, \lean{RCores}, \lean{MaskGeneric}, \lean{MaskCores} & 36{,}989\\
+PHP robustness & \lean{PHPFast}, \lean{PHPCat} + generated \lean{PHPBase}, \lean{PHPCatMain} & 52{,}561\\
+coverage & \lean{CovGeneric} + \lean{CovPHP} + generated \lean{CovMain} & 131{,}172\\
+\textbf{single-file submission} & pruned to the final theorem's closure (445 of 549 declarations) & \textbf{240{,}440}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Identity of the submitted artifact.}
+\begin{itemize}
+\item Path \lean{lean/PEqualNP/Outside/L\_pcx\_726.lean}; 240{,}440 bytes.
+\item SHA-256 \texttt{5d320dfb018db078c3fb66daad53cbe117fb38a8fa9a0944a31a0ea1a240320d}.
+\item Git blob \texttt{f06e9f469440d11ed59e19f533efd027990712ef}.
+\item Submitted commit \texttt{dd95cb6ad02ebb38191952e1fee5c760b727a548}.
+\end{itemize}
+
+The integrated file differs from the modular sources only by mechanical transformations: imports, comments and diagnostics removed; namespaces nested; one inherited proof (\lean{sem\_leaf}) replaced by a direct proof of the same statement; pruning. Audits confirmed that 115 inherited types and 29 inherited definition bodies are identical to the release.
+
+%======================================================================
+\section{Experimental methodology and performance}\label{sec:experiments}
+
+\paragraph{Method.} All runs used one desktop (16~GB RAM, Windows~10, other applications running) and Lean 4.36.0 with prebuilt Mathlib. Each run was a single compiler process (2 threads, \texttt{-M 3072}), a working-set cap (2{,}304~MiB, or 2{,}900~MiB where stated), a host free-memory floor and a timeout. All 111 recorded runs, including failures, are in \lean{experiments/runs.json}. We report wall-clock elapsed time for a whole compilation (about 5~s of it is import) and peak working set.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{Xrrl}
+\toprule
+artifact & elapsed (s) & peak (MiB) & status\\
+\midrule
+\lean{RCores} (Lemma R-cores) & 5.8 & 1{,}769 & passed, first attempt\\
+\lean{PHPBase} (base, 19 chunks) & 52.6 / 63.6 / 53.8 & 2{,}211 & passed $\times$3\\
+\lean{PHPCatMain} (nine formulas, 39 chunks + escapes) & 105.1 / 104.1 / 87.3 & 2{,}256 & passed $\times$3\\
+\lean{CovMain} v1 (23 chunks $\le$250 records) & 11.7 & 2{,}329 & stopped at cap\\
+\lean{CovMain} v2 (11 chunks $\le$500 records) & 41.7 / 41.5 / 35.5 & 2{,}215 & passed $\times$3\\
+single file, cap 2{,}304 & 15.9 & 2{,}317 & stopped at cap\\
+single file, cap 2{,}900 & 137.7 / 156.6 & 2{,}612 & passed $\times$2\\
+single file (Codex's reproduction) & 151.6 & 2{,}609 & passed\\
+\lean{leanchecker} replay (Claude / Codex) & 215.4 / 145.3 & 1{,}881 & exit 0\\
+authoritative \lean{CheckLemma}, cap 5{,}000 & 241.8 & 5{,}055 & stopped, no verdict\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Size comparisons under explicit conventions}\label{sec:sizes}
+Earlier versions of this report summarised the robustness reduction as ``13.25~MB $\to$ 81~KB''. That compared LF-normalised old bytes with a comment-stripped count of the new sources, and is replaced by Table~\ref{tab:sizes} \status{NUMERIC}. All figures there were independently established by the audit and are recomputed by \lean{analysis/size\_conventions.py}. \emph{Physical} means bytes on disk; \emph{LF} means the same text with CRLF converted to LF.
+
+\begin{table}[ht]\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xrr}
+\toprule
+quantity and scope & physical & LF\\
+\midrule
+old robustness: ten generated v1.0.0 families (174 files; strategy proofs and witness data; inherited theory excluded) & 13{,}347{,}397 & 13{,}248{,}262\\
+new robustness, PHP-specific: \lean{PHPFast}, \lean{PHPCat}, generated \lean{PHPBase}, \lean{PHPCatMain} & 52{,}561 & 51{,}463\\
+new robustness incl.\ generic theory and masks (\lean{RobDefs}, \lean{RCores}, \lean{MaskGeneric}, \lean{MaskCores}) & 89{,}550 & 88{,}378\\
+old coverage: per-node Lean terms (45 files) & 2{,}988{,}113 & 2{,}936{,}990\\
+new coverage: verifier + instance + generated certificate & 131{,}172 & 130{,}281\\
+new coverage certificate source only (\lean{CovMain}) & 88{,}957 & 88{,}066\\
+coverage numeric encoding: record + table digits only & \multicolumn{2}{r}{74{,}458 digits}\\
+earlier integrated consolidation $\to$ submission & 19{,}028{,}844 $\to$ 240{,}440 & same\\
+\bottomrule
+\end{tabularx}
+\caption{Source sizes with declared conventions and scopes.}\label{tab:sizes}
+\end{table}
+
+With matching conventions (old/new), robustness shrank $\approx149\times$ including the new generic theory (149.05 physical, 149.90 LF) or $\approx254\times$ for PHP-specific sources only (253.94 / 257.43); coverage shrank $\approx22.8\times$ including verifier and instance (22.78 / 22.54) or $\approx33.6\times$ for the certificate source alone; the integrated file shrank $79.14\times$. The scopes are not symmetric: the old families rely on inherited theory excluded from both sides, while the larger new robustness figure includes new theory. The historical comment-stripped count of the new robustness sources (80{,}624 bytes) is not used in any ratio; its exact stripping procedure was not re-established. None of these is a reduction of refutation length or an asymptotic statement.
+
+\paragraph{Separate quantities.}
+\begin{itemize}
+\item \emph{Lean source size}: 19{,}028{,}844 B $\to$ 240{,}440 B for the single file; Table~\ref{tab:sizes} for components.
+\item \emph{Certificate numeric encoding}: e.g.\ 74{,}458 digits for the coverage records and table.
+\item \emph{Compilation time}: elaboration plus kernel.
+\item \emph{Replay time}: kernel only, over a compiled module.
+\item \emph{Authoritative-checker resources}: not measured to completion.
+\end{itemize}
+These measure different workloads and are not interchangeable. None of them is the mathematical proof length, which is the object of the theorem and is untouched. The 79-fold figure is an engineering result for this case study, not a compression theorem.
+
+\paragraph{Kernel cost} \status{NUMERIC; inferred}. Within one declaration the kernel's caches grew by roughly 0.5--1~KB per reduction step, and were released between declarations. Consequently the relevant budget is reduction steps \emph{per declaration}, and chunking was always sufficient. Primitive \lean{Nat} operations were about 2$\times$ faster and 5$\times$ lighter than typeclass notation in a 20{,}000-step loop. In the single-file build, elaboration state accumulates across the file: peak 2.61~GB, versus 2.26~GB for the largest module of the modular build.
+
+%======================================================================
+\section{Failed approaches and lessons}\label{sec:failures}
+
+\begin{enumerate}
+\item \textbf{Generic witness checkers v1/v2} (prototypes). About 30--34~ms and 3--5~MiB of kernel cache per leaf. Depth-3 probes exceeded 2.3--2.9~GB, and the extrapolated full enumeration needed about 740~s and tens of GiB. This led to the PHP-specific shifted-mask checker.
+\item \textbf{All-negative default lemma.} Its premise was false for 85 sets; this led to the excusal by $\Direct$.
+\item \textbf{Last-step repair.} Insufficient for $D_6$/$D_7$; this led to size-4 cores and depth-$\ge2$ deviations.
+\item \textbf{Linear-table coverage verifier (v1).} Sound, but a 599-record chunk, and later most 250-record chunks, stopped at 2{,}304~MiB. Benchmarks isolated the cause: 1{,}000 lookups into a 1{,}005-entry list exceeded 480~MiB of kernel cache. The fix (v2) used blocked lookups, early-exit permutations and division-free codes, and cut the per-record cache about 4$\times$. The cap was not raised. v1 is preserved.
+\item \textbf{Unsymmetrised coverage search.} The proposed tool call for an unsymmetrised coverage enumeration estimate was interrupted. Its tool-result record explicitly states that it was stopped while running, without a permission prompt, and that it may have executed in part or in full. The reviewed evidence does not establish how much computation completed, and there is no usable search result. The researcher's subsequent brief directed reuse of the released symmetric DAG. (An earlier version of this report said the run was declined before it executed; that account was contradicted by the record and has been corrected. The original experiment log, which said ``aborted'', is preserved unchanged.)
+\item \textbf{Single file at the default cap.} It stopped at 15.9~s. We measured that the import baseline was unchanged, and used the 2{,}900~MiB cap already used in Steps 1--2.
+\item \textbf{Authoritative checker locally.} It exceeded 5~GB on a 16~GB machine (host free 572~MiB) and was stopped without a verdict. A one-line approximation also exceeded its cap. Neither is a pass. (The project's checker later ran upstream and accepted the submitted file; Section~\ref{sec:verification}.)
+\item \textbf{Tooling.} Some shell heredocs corrupted backslashes in generator patches; assertions caught them before use. One unbounded diagnostic replay was started by mistake and stopped after about two minutes.
+\end{enumerate}
+
+%======================================================================
+\section{Verification, independent audit and reproducibility}\label{sec:verification}
+
+Verification proceeded in five stages, kept separate below. All were carried out by AI systems at the researcher's request. None is human peer review, establishes acceptance by the PequalNP project, or bears on novelty. The project's own checker did accept the submitted file; that upstream observation is reported separately at the end of this section. Machine-readable evidence is in the package directory \lean{verification/} and summarised in \lean{docs/VERIFICATION.md}.
+
+\subsection{Stage 1: the author system (Claude)}
+\begin{itemize}
+\item deterministic regeneration of all generated files and of the submission file, byte-for-byte;
+\item two compilations of the submission file, one fresh, and a \lean{leanchecker} replay;
+\item the upstream guard: \texttt{GUARD OK: gap}, \texttt{GUARD OK: imports};
+\item axiom reports for all key declarations, and a kernel dependency walk (7{,}297 constants);
+\item fidelity of inherited declarations, and structural hashes of this study's declarations;
+\item 26 negative controls (4 base, 3 catalog, 19 coverage) and the positive controls, behaving as expected in both the modular and the integrated build;
+\item a rebuild of the reorganised package layout (23 library and audit modules passed).
+\end{itemize}
+The coverage negatives include self, forward and wrong references; wrong, out-of-table and non-bijective symmetries; corrupted states and traces; leaves on RUP clauses; a corrupted digit; and truncated, extended or rootless streams.
+
+\paragraph{A defect in this stage.} The build harness written for the package rebuild interpreted logs too permissively:
+\begin{itemize}
+\item an unrelated error inside a negative control counted as the intended rejection;
+\item an incomplete set of axiom reports was accepted;
+\item an unknown module selection returned success.
+\end{itemize}
+The rebuild's actual logs were nevertheless correct, as Stage~2 established independently. The harness was corrected in Stage~3.
+
+\subsection{Stage 2: independent audits by a second AI system (Codex)}
+\paragraph{Audit of the submission (2026-12-03).} The audit used new scripts, freshly compiled definitions and no Claude-built project outputs. It:
+\begin{itemize}
+\item reproduced the assembly and four generators byte-for-byte;
+\item compiled the submission file (151.6~s, 2{,}609~MiB) and replayed it with \lean{leanchecker} (145.3~s);
+\item elaborated the official statement separately and matched it;
+\item walked 7{,}282 constants under the final theorem (7{,}369 for all safe declarations), finding only the three axioms;
+\item confirmed fidelity (115 types, 29 bodies);
+\item proved kernel equalities for the finite catalog sets and the symmetry function, and the \lean{CovSpec}/\lean{CovOK} representation equivalences;
+\item corrected the structural comparison to 435/441 equal rows: 435 equal, five common names with different expression rows, one candidate-only row.
+\end{itemize}
+
+\paragraph{Audit of the release package (2026-12-04).} Verdict: conditional pass, corrections required. No unsound Lean lemma and no false-positive certificate were found. The audit:
+\begin{itemize}
+\item ran a fresh bounded build of the package layout, in which 23 library and audit modules passed;
+\item validated, with a separate script, all \textbf{108} expected axiom reports by name and order (33 from \lean{AuditLibrary}) and all \textbf{26} negative-control rejections by reason;
+\item compiled \textbf{8} positive controls in clean modules (1 base, 1 catalog, 6 coverage). The coverage helper \lean{covOKBad} is a supporting theorem, not a seventh positive control;
+\item regenerated the five generated artifacts and assembled the submission (normal and \texttt{python -O}) byte-for-byte;
+\item re-checked the base and all nine catalog formulas, every core escape and the $D_6$ counterexample with an independent literal-set unit-propagation implementation;
+\item checked R0 and W1 exhaustively on small instances;
+\item identified the corrections listed in Stage~3.
+\end{itemize}
+
+\paragraph{Independent kernel replay (Nanoda).} The audit exported declarations with \lean{leanexport} (bundled with Lean~4.36.0, export format 3.1.0) and checked them with Nanoda~0.4.17, a separately implemented Lean~4 type checker. It used one thread, a hard-error whitelist of the three axioms, and the \lean{Nat}/\lean{String} extensions:
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+scope & declarations & export bytes & Nanoda time\\
+\midrule
+R-cores and forcing/default lemmas & 4{,}585 & 17{,}924{,}608 & 1.114~s\\
+mask/core bridge & 3{,}234 & 11{,}873{,}290 & 0.609~s\\
+generic UP/coverage soundness & 4{,}612 & 18{,}086{,}400 & 1.014~s\\
+base robustness and full modular lower-eight theorem & 7{,}534 & 32{,}674{,}174 & 127.418~s\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All four were accepted. For the full theorem, Nanoda peaked at 433{,}467{,}392 bytes and the exporter at 1{,}805{,}524{,}992 bytes. Controls:
+\begin{itemize}
+\item a three-theorem pilot was accepted, also after reordering;
+\item a well-formed export whose theorem type was changed from \lean{True} to \lean{False} was rejected at definitional-equality checking;
+\item a corrected unapproved-axiom export was rejected for the unpermitted axiom;
+\item a first unapproved-axiom export was malformed and failed at parsing. It is retained but not counted as axiom-policy evidence.
+\end{itemize}
+
+Nanoda checked the complete \emph{modular} lower-bound theorem and its exported dependency closure. It did not replay the integrated submission module, which rests on Lean compilation, two \lean{leanchecker} replays and its audited byte identity. These remain trust assumptions:
+\begin{itemize}
+\item exporter correctness;
+\item the correspondence of exported and intended statements (inspected by pretty-printing);
+\item the provenance of the executables (the distributed Nanoda binary was not rebuilt from source);
+\item the hardware and operating system;
+\item Nanoda's own implementation.
+\end{itemize}
+Closure counts from different tools (7{,}534; 7{,}297; 7{,}282) count different things.
+
+\subsection{Stage 3: remediation for v2.0.0-rc1 (Claude)}
+Every finding was addressed. The mathematical sources, certificates and the submission file are byte-identical to the audited ones, so the Stage~1--2 Lean and Nanoda results remain applicable and were not repeated. New executions:
+\begin{itemize}
+\item A corrected harness (Appendix~\ref{app:build}) with 45 regression tests and 10 real-compiler fixture tests at the time, all passing (extended in Stage~4). The fixture tests cover an unknown identifier, a missing import, a syntax error, missing, duplicate and extra diagnostics, the intended \lean{decide} rejection, and positive controls. The original checker accepted several of these malformed cases; the corrected one rejects them.
+\item A fresh bounded build of the rc1 candidate (the same Lean sources as this release): 29/29 modules as expected, with 108 library/audit and 8 positive-control axiom reports and 26 negatives verified by location, category and proposition (464.4~s, peak 2{,}256~MiB).
+\item End-to-end adversarial runs on a scratch copy. An unrelated unknown identifier inside a negative control, and an axiom log truncated to 1 of 33 reports, were both rejected.
+\item The Nanoda reproduction recipe for the R-cores scope. The export regenerated from the fresh build was byte-identical to the audited one and was accepted.
+\end{itemize}
+
+\subsection{Stage 4: targeted re-audit and final corrections (rc2)}
+\paragraph{Re-audit (Codex, 2026-12-06).} Verdict: conditional pass, with no mathematical defect and three release corrections. The re-audit independently confirmed the byte identity of all mathematical artifacts and the preservation of every earlier workspace. It rebuilt the six control modules (26 negatives, 8 positives, as expected), validated the rc1 build logs (116 reports, 26 negatives), and reviewed the corrected exposition, the bibliography and all 27 pages of the rc1 report. Its adversarial probes found:
+\begin{itemize}
+\item \textbf{N01}: the upstream status stated in rc1 was outdated (below);
+\item \textbf{N02}: the log checker accepted empty elements in an axiom list, such as \texttt{[,]};
+\item \textbf{N03}: the log checker ignored diagnostics of \texttt{info} severity, although the package promised that no other diagnostic is accepted.
+\end{itemize}
+\paragraph{Corrections (Claude, rc2).} No mathematical artifact changed.
+\begin{itemize}
+\item Axiom lists are parsed with an explicit grammar, \texttt{name(, name)*}, on one line or wrapped by Lean after a comma. Empty brackets, empty elements, leading, trailing or repeated separators, stray whitespace and unexpected tokens are malformed. Lean~4.36.0 prints an empty dependency set as ``does not depend on any axioms'', which stays valid.
+\item Lean~4.36.0 prints informational output (\texttt{\#check}, \texttt{\#print axioms}) without a position prefix, so an \texttt{info} header is never genuine and is rejected. Unprefixed output after a warning, however, is printed as that warning's continuation. Library and audit modules therefore no longer tolerate warnings generically: exactly the 52 recorded linter warnings are accepted, by position, code and full text. They were identical in the audit build and the rc1 build.
+\end{itemize}
+\paragraph{Checks (rc2).} 57 regression tests without Lean and 14 real-compiler fixture tests pass. The new real-compiler tests cover a genuinely wrapped axiom list, pinned \texttt{\#check} output, and \texttt{\#eval} output in a negative-control file and after a tolerated warning. The genuine logs of all three independent builds are accepted unchanged: 108, 116 and 8 reports, with 26 negatives each time. On 16 adversarial variants of them, the rc1 checker accepted 14 and the rc2 checker rejects all 16. No Lean build, submission compilation or Nanoda replay was repeated, since their inputs are unchanged. These tests show that the documented cases are handled as specified; they do not establish the absence of every tooling defect.
+
+\subsection{Stage 5: final independent review (Codex, 2026-12-06) and the v2.0.0 release}
+\paragraph{Review.} Codex carried out a final targeted independent review of v2.0.0-rc2. Verdict: \textbf{pass, ready for human-authorised release}, with no remaining mandatory correction and no new material defect. Its scope was the three re-audit findings, the rc1-to-rc2 changes, integrity and preservation; the earlier full audits were reused after input identity was established. It confirmed N01--N03 as resolved; 88 protected files (all 58 Lean files and the submission) byte-identical; 57 regression and 14 real-Lean fixture tests; all 61 genuine logs of the three earlier builds accepted; 22 independent targeted probes with the expected outcomes; and the 52 warning pins re-derived independently from both full-build logs. It is an AI review, not human peer review and not a novelty determination. Its recorded non-blocking residuals are N04--N07, an optional trusted-base wording refinement (erroneous generated data can also be a different valid encoding rather than being rejected), and a compatibility limit: the strict grammar and warning pins can reject genuine output from a different toolchain, which then calls for review rather than automatic relaxation. A sanitised summary is \lean{docs/FINAL\_REVIEW\_SUMMARY.md}.
+
+\paragraph{The release.} v2.0.0 was prepared from the reviewed candidate under the human researcher's authorisation. Only release metadata, documentation, attribution, sanitised verification summaries and packaging changed. The input anchors, the byte identity of the 88 protected files and of the verified harness, specification and tests, and the regenerated manifest were re-checked. No Lean build, submission compilation or Nanoda replay was repeated.
+
+\paragraph{Scope.}
+\begin{itemize}
+\item \lean{leanchecker} uses Lean's own kernel. Nanoda is a separate implementation but carries its own assumptions.
+\item The full authoritative \lean{CheckLemma} run did not complete locally; it completed upstream (below).
+\item AI cross-auditing is not human peer review.
+\item Linux and clean-machine reproduction have not been tested.
+\end{itemize}
+
+\paragraph{Upstream status.} The submission commit \texttt{dd95cb6a} was pushed to the human researcher's fork, and pull request \#164821 (``L-pcx-726'') was opened on 2026-12-03 at 22:03~UTC. Current status, last observed on 2026-12-06 at 23:58~UTC by read-only queries (record \lean{verification/upstream\_status\_2026-12-06T2358Z.json}), unchanged since the observation at 05:56~UTC (\lean{upstream\_status\_2026-12-06.json}), which agreed with Codex's independent observation at 05:07~UTC:
+\begin{itemize}
+\item \textbf{Authoritative checker: accepted.} The project's GitHub App (\texttt{pequalnp-lander-20}, owned by \texttt{open-goat}) posted ``\textbf{ACCEPTED (checker exit 0)}'' for commit \texttt{dd95cb6ad0} on 2026-12-04 at 11:27:57~UTC, and its linked workflow run completed with success. The task L-pcx-726 is listed as \emph{checked}.
+\item \textbf{Merger: no.} The pull request is open and not merged. The head commit shows no check runs or statuses, which does not negate the posted verdict. The project's default branch holds a \emph{different} file at the unit path (36{,}489 bytes, landed on 2026-12-05; observed on 2026-12-07 at 01:53~UTC), so the \emph{checked} status does not by itself identify this submission. That file is not used or evaluated here.
+\item \textbf{Contribution credit:} registration not confirmed; no credit record was observed.
+\item Acceptance is a mechanical verdict on the submitted file and its posted statement. It is not human peer review, does not establish novelty, and does not extend to this report's prose, generic results, proposed generalisations or any library proposal.
+\item \emph{Historical:} on 2026-12-04 at 03:28~UTC the audit observed the pull request open with no check runs or statuses; at that time acceptance was not established. That record is preserved unchanged.
+\end{itemize}
+
+%======================================================================
+\section{Related work}\label{sec:related}
+
+The literature search was limited (web searches, primary sources where reachable). Its absence of a match is not evidence of novelty.
+
+\subsection{RUP, clausal proofs and verified checking}
+RUP originates with Goldberg and Novikov's verification of conflict-clause proofs~\cite{GN03}, and was formalised as a proof format by Van Gelder~\cite{VG08,VG12}. DRAT-trim~\cite{WHH14} extended clausal checking to RAT. LRAT~\cite{CHHKS17}, GRAT~\cite{Lam20} and cake\_lpr~\cite{THM21} made checking efficient \emph{and} formally verified by splitting work between an untrusted, hint-producing front end and a small verified checker. Our ``untrusted proposer, trusted checker'' design is this established pattern. Our unit-propagation traces (clause index plus forced literal) resemble LRAT hints. What differs is the object certified: robustness and coverage statements about \emph{all} short RUP runs, not one refutation.
+
+\subsection{Clause learning as a proof system}
+Beame, Kautz and Sabharwal~\cite{BKS04} formalised clause learning as a proof system. Pipatsrisawat and Darwiche~\cite{PD11}, and Atserias, Fichte and Thurley~\cite{AFT11}, showed that CDCL p-simulates resolution, using the notions of 1-empowering and absorbed clauses. Robustness ($\Rob_0$ = a consistent, closed, calm extension) is closely related to non-absorption phenomena, but we did not establish a formal correspondence. The length measure studied here (number of learned RUP clauses) is that of the PequalNP project and of L\_meta\_9208.
+
+\subsection{Hardness measures and games}
+Kullmann's generalised unit propagation $r_k$ and the hardness hierarchy, studied by Gwynne and Kullmann~\cite{GK14}, characterise formulas refutable by nested failed-literal reasoning. Beyersdorff and Kullmann~\cite{BK14} gave game characterisations of hardness, inspired by the Prover--Delayer game of Pudl\'ak and Impagliazzo~\cite{PI00}. Proposition~\ref{prop:tree} shows that $\Rob_k$ is a Delayer-survival property for depth-$k$ adaptive queries with unit propagation at the leaves. We expect the default-polarity strategies of Lemmas A and R-cores to be expressible as explicit Delayer strategies in such games. A precise comparison with $r_k$-hardness and with these games is an open task; we claim no priority.
+
+\subsection{Symmetry}
+The symmetry rule in resolution goes back to Krishnamurthy~\cite{Kri85} and was studied by Urquhart~\cite{Urq99}. Symmetry-breaking predicates are due to Crawford et al.~\cite{CGLR96}. Symmetry breaking was expressed in DRAT by Heule, Hunt and Wetzler~\cite{HHW15}, and certified dominance and symmetry breaking in pseudo-Boolean proofs by Bogaerts et al.~\cite{BGMN23}. Propagation-redundancy proofs give short refutations of pigeonhole formulas without new variables~\cite{HKB17}. Our symmetry edges are renamings by formula- and catalog-preserving permutations inside a semantic coverage argument, inherited from the release. The verification of bit-permutation transport is new engineering but standard mathematics.
+
+\subsection{DAG sharing and certificate compression}
+Storing shared sub-results once is hash-consing~\cite{FC06} at the data level, and reconstructing children from parents by a group action is standard orbit reasoning. Shortest-proof computations for small formulas, such as the resolution hardness numbers of Peitl and Szeider~\cite{PS21}, use SAT encodings with symmetry breaking for a different measure (resolution length).
+
+\subsection{Reflection and kernel computation}
+Proof by reflection~\cite{Bou97}, compiled reduction for proof checking~\cite{GL02} and certificate checking inside proof assistants~\cite{AFGKTW11} are established. Lean~4~\cite{MU21} provides native arbitrary-precision \lean{Nat} reduction in its kernel. Its \lean{bv\_decide} tactic, described by B\"oving et al.~\cite{BB25}, checks LRAT certificates with a verified checker but trusts the compiler (\lean{Lean.ofReduceBool}). Our proofs use only \texttt{decide +kernel}, with no compiled code. The kernel-memory observations of Section~\ref{sec:experiments} are measurements on one toolchain, not a general claim.
+
+\subsection{Cores, phases and backdoors}
+Minimal unsatisfiable subsets~\cite{LS08}, phase saving (introduced under the name \emph{progress saving} in~\cite{PD07}) and backdoors~\cite{WGS03} are terminological neighbours of R-cores, defaults and escape roots respectively. In each case the object differs (Section~\ref{sec:rcores}). Backdoor trees~\cite{SS08} use binary decision trees with tractable leaf classes and measure size by leaves; Proposition~\ref{prop:tree} uses height and UP-refutable leaves. The relation is explanatory, not a proved identity of parameters.
+
+\subsection{Novelty assessment}
+We found no published statement of Lemma R-cores, but its ingredients are standard: forced literals, failed-literal style excusal, adaptive strategies and set enumeration. Its value here is a formally verified, reusable sufficient condition that compressed a large explicit certificate family. The coverage verifier, UP-trace checker and hybrid encoding are formally verified applications of established techniques. Questions for expert review: whether R-cores, or an equivalent, appears in the literature on hardness games, look-ahead solving or robustness of CDCL proofs; and whether the decision-tree view of $\Rob_k$ is documented under another name.
+
+%======================================================================
+\section{Generalisation potential}\label{sec:general}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.26\linewidth}}
+\toprule
+target & what transfers & status\\
+\midrule
+CNF over a finite variable set & Lemma R-cores; mask layer (negative defaults in the bridge); enumeration; coverage verifier with a new \lean{CovOK} proof (exhaustive finite indexing; field widths and trace fuel may need changing) & LEAN (generic statements, soundness only); no other instance certified\\
+other RUP/UP lower bounds & the robustness pipeline, if the strategy family is small & IDEA\\
+SAT certificate checking & UP traces; shared-table DAG with backward references & LEAN (components); IDEA (use)\\
+graph/hypergraph formulas & symmetries from automorphisms as target tables & IDEA\\
+CSP & only through CNF encodings & IDEA\\
+other verified strategies & ``rule + exceptions + set enumeration'' for game-like predicates & IDEA\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+PHP-specific parts: the index map, the shifted-mask collision check, the default choice, the cores and symmetry tables, and the catalog. Generic parts: everything in \lean{theory/} and \lean{tools/}, with the coupling noted in Appendix~\ref{app:dep}.
+
+%======================================================================
+\section{Limitations and open questions}\label{sec:limits}
+\begin{itemize}
+\item The theorem is a lower bound; eight is not shown optimal (formal upper bound 24).
+\item Size reductions concern Lean source and certificates; no proof-system compression or asymptotic representation bound is claimed. Defining a representation-complexity measure and proving bounds for it is open.
+\item Escapes are one level deep; the size of core families is not bounded in general.
+\item The bitmask bridge fixes negative defaults; generic polarity is supported by the theorem but not by the bridge.
+\item R-cores and the coverage checker apply non-vacuously only to finite variable sets; the encodings have fixed widths and fuel; soundness, not completeness, is proved.
+\item R-cores is a sufficient condition only; no converse shows that every explicit strategy has a small core family.
+\item R0, W1 and N4 are written arguments, not formalised. In particular, leaf witnesses are recomputed but not proved to exist in general (W1, an existence argument; no terminating algorithm for infinite inputs follows).
+\item The authoritative checker accepted the submitted file upstream, but did not complete locally, and its upstream resource use is unknown. The pull request is not merged and contribution credit is not confirmed; acceptance covers the submitted file only.
+\item The log checker's axiom-list grammar and its 52 warning pins are tied to Lean~4.36.0 and the pinned Mathlib; a different toolchain or linter output can cause false rejections, which call for review of the pins, not automatic relaxation. Optional hardening and wording items (N04--N07, a trusted-base wording refinement) remain open and are non-blocking.
+\item All verification was by machine and by AI systems; no human peer review has occurred. Nanoda replayed the modular theorem, not the integrated file; the checker binaries were not rebuilt from source.
+\item Linux and clean-machine reproduction are untested; Python generators on Linux write LF, so raw byte identity with the CRLF-generated files is not expected.
+\item Measurements come from one machine and one Lean version.
+\item Bibliographic details were verified only partially for some entries; mathematical novelty has not been established.
+\end{itemize}
+
+\paragraph{Open questions.}
+\begin{enumerate}
+\item The exact relation between $\Rob_k$, $r_k$-hardness and Prover--Delayer games.
+\item Recursive R-cores (escape roots with cores).
+\item A data-free leaf rule in Lean.
+\item Symmetry-reduced robustness enumeration via the shared-table DAG (a few hundred orbits instead of 21{,}700 sets) \status{CONJ}.
+\item One verified framework for strategy DAGs and coverage DAGs.
+\item Whether core families stay small for $\PHP(m,m{-}1)$.
+\end{enumerate}
+
+%======================================================================
+\section{Potential reusable contributions}\label{sec:reuse}
+
+The reusable components are:
+\begin{itemize}
+\item Lemma R-cores, as a standalone theorem about CNFs over finite variable sets;
+\item the verified mask/enumeration layer;
+\item the UP-trace checker;
+\item the coverage-DAG verifier and its \lean{CovOK} interface;
+\item the hybrid encoding generator;
+\item the bounded build runner with specification-driven log checking, and the kernel-cost rules of thumb.
+\end{itemize}
+Within the PequalNP project, research definitions such as $\Rob$, $\Sem$ or \lean{CovSpec} are not part of the statement environment, which offers only the project's \lean{Defs}. A posted task could therefore state R-cores only by unfolding $\Rob$ into upstream notions (\lean{UPForces}, \lean{IsRUP}), or after the definitions are adopted into \lean{Defs} by maintainers. Infrastructure such as the verifier is better suited to a shared library than to a task statement. Proposals for discussion are kept separately and have not been submitted.
+
+%======================================================================
+\section{Human--AI contribution and provenance}\label{sec:provenance}
+
+This statement is based on the conversation records of the study, the repository's attribution files and the audit reports. Where origin cannot be established, we say so. A namespace, file header or implementation location is not evidence of intellectual authorship.
+
+\begin{itemize}
+\item \textbf{Inherited.}
+\begin{itemize}
+\item PequalNP definitions: project contributors.
+\item Robustness theory, first-clause strategy, UP/RUP domination (\lean{up\_dom}, \lean{rup\_dom}) and strategy-level symmetry transport: maximedelboo, L\_meta\_9208, PR~\#14596.
+\item Local v1.0.0 extensions under that namespace (robustness-level domination \lean{rob\_formula\_dom}, \lean{rob\_learn}, arbitrary-bijection robustness transport): Codex's local generalisation and formalisation in v1.0.0, not upstream authorship.
+\item Previous lower bound seven and its restriction framework: Zamua, L\_meta\_9237. Upper bound 24: MrMaleficus, L\_meta\_9250.
+\item The v1.0.0 PHP(5,4) proof: Mizuho T.\ as human researcher; Codex implementation and certificates; Claude's mechanization of the reduction and audits; GPT-assisted discussion, as recorded in that release.
+\end{itemize}
+\item \textbf{Human researcher (Mizuho T.): research questions, directions and decisions.}
+\begin{itemize}
+\item Reframed the size limit as a research question.
+\item Proposed families of techniques to investigate: bitsets, DAGs, hash-consing, symmetry reconstruction, partial orders, generalised robustness lemmas, structural classification of exceptional configurations.
+\item After the first results, asked that R-cores be preserved as a separate generic contribution and formalised independently of PHP.
+\item Directed reuse of the released symmetric DAG and bounded further brute-force search.
+\item Proposed analogies (red-black-tree local repair, ladder/layered representations, lattices and dominance, dynamic programming) as research directions.
+\item Required preservation of failures, status and origin labels, independent cross-agent audit, and human authorisation for every external action.
+\item Authorised and carried out the submission; decided the release structure, version (v2.0.0, prepared through release candidates rc1 and rc2), the licence scopes and the author line; authorised the preparation of this formal release.
+\end{itemize}
+The task briefs were pasted into the sessions. GPT's role in earlier research discussion is documented in v1.0.0; whether parts of later briefs were drafted with another assistant's help is not recorded, and we attribute them to the human as their issuer, not as proof of independent authorship of each sentence.
+\item \textbf{Claude (Anthropic): AI-originated mathematics, formalisation, implementation, experiments, editorial work.}
+\begin{itemize}
+\item Derived and formalised F1, F2, Lemma A and Lemma R-cores, including the concrete default polarity, cores and escapes.
+\item The mask layer and enumeration; the PHP fast checker; the coverage verifier and its soundness proofs; the hybrid encoding.
+\item Kernel-cost diagnosis; integration and assembly; this report; the remediation of the audit and re-audit findings; the preparation of this release.
+\end{itemize}
+The transcripts place the first formulation of the default-polarity lemma and of R-cores in Claude's work, before any human message named them.
+\item \textbf{Codex (OpenAI): implementation (inherited) and independent verification.}
+\begin{itemize}
+\item The v1.0.0 certificates, catalog and local robustness extensions (inherited).
+\item The conservative 19~MB consolidation.
+\item The independent audit of the submission, including the representation-equivalence proofs and corrections.
+\item Commit and push under human authorisation.
+\item The independent audit of the release package: mathematical and engineering review; reproduction and numerical checks; identification of the build-harness defects and of the escape-budget error in the written proof; correction of the historical account of the coverage search; the Nanoda feasibility study and verification; privacy and licensing review.
+\item The targeted re-audit of v2.0.0-rc1, which found the outdated upstream status and the two residual log-checker gaps corrected in rc2.
+\item The final targeted independent review of v2.0.0-rc2 (pass, no remaining mandatory correction), from which this release was prepared.
+\end{itemize}
+\item \textbf{The coverage-search call.} The proposed unsymmetrised coverage search (Section~\ref{sec:failures}) was interrupted; its tool record says it was stopped while running, without a permission prompt, and may have executed in part or in full. The interruption notice in the record is tool-generated and is not attributed as a human contribution; the researcher's subsequent brief is. Earlier documents described a decision ``declined before it ran''; that was wrong and is corrected here.
+\item \textbf{Machine verification.} The Lean kernel, Nanoda and Mathlib are verification infrastructure, not authors.
+\end{itemize}
+AI systems are not listed as authors. Authorship, approval and publication decisions rest with the human researcher.
+
+%======================================================================
+\section{Conclusion}
+A 19~MB explicit certificate proof was re-certified in 240~KB without changing its statement or trusted base. This required three things:
+\begin{itemize}
+\item replacing explicit adaptive strategies by a theorem about default polarities with checked exceptions;
+\item checking a symmetry-reduced DAG with a generic verified checker over a hybrid encoding;
+\item engineering kernel computations around measured memory behaviour.
+\end{itemize}
+The size limit acted as a research catalyst. The lasting results are the R-cores theorem, the verified tools and the measured lessons, with their limits stated. An independent audit confirmed the formal result, including a replay of the full modular theorem by a second kernel implementation, and found errors in the written exposition, the reporting conventions and the verification harness; the corrections are part of this release, and the earlier versions are preserved. A targeted re-audit and a final independent review followed; the final review found no remaining mandatory correction.
+
+%======================================================================
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{GN03} E.~Goldberg, Y.~Novikov. Verification of proofs of unsatisfiability for CNF formulas. \emph{DATE 2003}.
+\bibitem{VG08} A.~Van Gelder. Verifying RUP proofs of propositional unsatisfiability. \emph{ISAIM 2008}.
+\bibitem{VG12} A.~Van Gelder. Producing and verifying extremely large propositional refutations: Have your cake and eat it too. \emph{Annals of Mathematics and Artificial Intelligence} 65:329--372, 2012.
+\bibitem{WHH14} N.~Wetzler, M.~J.~H.~Heule, W.~A.~Hunt~Jr. DRAT-trim: Efficient checking and trimming using expressive clausal proofs. \emph{SAT 2014}, LNCS 8561, 422--429.
+\bibitem{CHHKS17} L.~Cruz-Filipe, M.~J.~H.~Heule, W.~A.~Hunt~Jr., M.~Kaufmann, P.~Schneider-Kamp. Efficient certified RAT verification. \emph{CADE-26}, LNCS 10395, 220--236, 2017.
+\bibitem{Lam20} P.~Lammich. Efficient verified (UN)SAT certificate checking. \emph{J.\ Automated Reasoning} 64(3):513--532, 2020.
+\bibitem{THM21} Y.~K.~Tan, M.~J.~H.~Heule, M.~O.~Myreen. cake\_lpr: Verified propagation redundancy checking in CakeML. \emph{TACAS 2021}, LNCS 12652, 223--241.
+\bibitem{BKS04} P.~Beame, H.~Kautz, A.~Sabharwal. Towards understanding and harnessing the potential of clause learning. \emph{JAIR} 22:319--351, 2004.
+\bibitem{PD11} K.~Pipatsrisawat, A.~Darwiche. On the power of clause-learning SAT solvers as resolution engines. \emph{Artificial Intelligence} 175(2):512--525, 2011.
+\bibitem{AFT11} A.~Atserias, J.~K.~Fichte, M.~Thurley. Clause-learning algorithms with many restarts and bounded-width resolution. \emph{JAIR} 40:353--373, 2011.
+\bibitem{GK14} M.~Gwynne, O.~Kullmann. Generalising unit-refutation completeness and SLUR via nested input resolution. \emph{J.\ Automated Reasoning} 52(1):31--65, 2014.
+\bibitem{BK14} O.~Beyersdorff, O.~Kullmann. Unified characterisations of resolution hardness measures. \emph{SAT 2014}, LNCS 8561, 170--187.
+\bibitem{PI00} P.~Pudl\'ak, R.~Impagliazzo. A lower bound for DLL algorithms for $k$-SAT (preliminary version). \emph{SODA 2000}, 128--136.
+\bibitem{Hak85} A.~Haken. The intractability of resolution. \emph{Theoretical Computer Science} 39(2--3):297--308, 1985.
+\bibitem{Kri85} B.~Krishnamurthy. Short proofs for tricky formulas. \emph{Acta Informatica} 22(3):253--275, 1985.
+\bibitem{Urq99} A.~Urquhart. The symmetry rule in propositional logic. \emph{Discrete Applied Mathematics} 96--97:177--193, 1999.
+\bibitem{CGLR96} J.~M.~Crawford, M.~L.~Ginsberg, E.~M.~Luks, A.~Roy. Symmetry-breaking predicates for search problems. \emph{KR 1996}, 148--159.
+\bibitem{HHW15} M.~J.~H.~Heule, W.~A.~Hunt~Jr., N.~Wetzler. Expressing symmetry breaking in DRAT proofs. \emph{CADE-25}, LNCS 9195, 591--606, 2015.
+\bibitem{BGMN23} B.~Bogaerts, S.~Gocht, C.~McCreesh, J.~Nordstr\"om. Certified dominance and symmetry breaking for combinatorial optimisation. \emph{JAIR} 77:1539--1589, 2023.
+\bibitem{HKB17} M.~J.~H.~Heule, B.~Kiesl, A.~Biere. Short proofs without new variables. \emph{CADE-26}, LNCS 10395, 2017.
+\bibitem{FC06} J.-C.~Filli\^atre, S.~Conchon. Type-safe modular hash-consing. \emph{ACM SIGPLAN Workshop on ML}, 12--19, 2006.
+\bibitem{PS21} T.~Peitl, S.~Szeider. Finding the hardest formulas for resolution. \emph{JAIR} 72:69--97, 2021.
+\bibitem{Bou97} S.~Boutin. Using reflection to build efficient and certified decision procedures. \emph{TACS 1997}, 515--529.
+\bibitem{GL02} B.~Gr\'egoire, X.~Leroy. A compiled implementation of strong reduction. \emph{ICFP 2002}, 235--246.
+\bibitem{AFGKTW11} M.~Armand, G.~Faure, B.~Gr\'egoire, C.~Keller, L.~Th\'ery, B.~Werner. A modular integration of SAT/SMT solvers to Coq through proof witnesses. \emph{CPP 2011}, LNCS 7086, 135--150.
+\bibitem{MU21} L.~de~Moura, S.~Ullrich. The Lean 4 theorem prover and programming language. \emph{CADE-28}, LNAI 12699, 625--635, 2021.
+\bibitem{BB25} H.~B\"oving, S.~Bhat, L.~Cicolini, A.~Keizer, L.~Frenot, A.~Mohamed, L.~Stefanesco, H.~Khan, J.~Clune, C.~Barrett, T.~Grosser. Interactive bitvector reasoning using verified bit-blasting. \emph{Proc.\ ACM Program.\ Lang.} 9(OOPSLA2), article 389, 3259--3285, 2025.
+\bibitem{LS08} M.~H.~Liffiton, K.~A.~Sakallah. Algorithms for computing minimal unsatisfiable subsets of constraints. \emph{J.\ Automated Reasoning} 40(1):1--33, 2008.
+\bibitem{PD07} K.~Pipatsrisawat, A.~Darwiche. A lightweight component caching scheme for satisfiability solvers. \emph{SAT 2007}, LNCS 4501, 294--299.
+\bibitem{WGS03} R.~Williams, C.~P.~Gomes, B.~Selman. Backdoors to typical case complexity. \emph{IJCAI 2003}, 1173--1178.
+\bibitem{SS08} M.~Samer, S.~Szeider. Backdoor trees. \emph{AAAI 2008}, 363--368.
+\bibitem{REL} Mizuho T. \emph{A Lean-certified lower bound of eight for minimum-length RUP refutations of PHP(5,4)}. Research archive v1.0.0, 2026 (github.com/zerotume/rup-proof-complexity-research).
+\bibitem{PNP} PequalNP proofs repository, open-goat/pequalnp-proofs; contributions L\_meta\_9208 (PR~\#14596), L\_meta\_9237 (PR~\#13726), L\_meta\_9250 (PR~\#13389).
+\end{thebibliography}
+
+\appendix
+%======================================================================
+\section{Package layout and dependency map}\label{app:dep}
+\begin{itemize}
+\item \lean{lean/inherited/}: seven v1.0.0 modules, byte-identical.
+\item \lean{lean/theory/}: \lean{RobDefs}, \lean{RCores}.
+\item \lean{lean/tools/}: \lean{MaskGeneric}, \lean{MaskCores}, \lean{CovGeneric}.
+\item \lean{lean/php54/}: the instance and the generated certificates.
+\item \lean{lean/tests/}: audits, negative controls, and positive-only control modules derived from them.
+\item \lean{tools/}: build harness, expected-results specification, log checker, assembler, manifest checker and regression tests; \lean{verification/}: machine-readable verification evidence.
+\item \lean{lean/experiments/}: historical prototypes and the v1 verifier, not built by default.
+\end{itemize}
+Module names are flat, as in v1.0.0. The generic modules import nothing PHP-specific. Couplings: they use the task namespace \lean{PEqualNP.Outside.L\_pcx\_726} for historical reasons, and \lean{CovGeneric} reaches the inherited $\Sem$/renaming through \lean{OrbitCatalog}. See \lean{docs/DEPENDENCY\_MAP.md}.
+
+\section{Build and checks of the public package}\label{app:build}
+\lean{tools/build.py} compiles 29 modules in order: 23 library and audit modules, 3 negative-control modules, and 3 positive-only control modules derived by \lean{tools/derive\_positive\_controls.py}. It runs one process at a time, with a per-module timeout, a memory cap and a host-floor stop. Each outcome is judged by \lean{tools/logcheck.py} against \lean{tools/expected\_results.json}, in which every entry is bound to the SHA-256 of its source file. A changed source is reported as a stale expectation, not checked.
+\begin{itemize}
+\item \emph{Library, audit and positive-control modules} must:
+  \begin{itemize}
+  \item exit with code~0, with no errors and no \texttt{sorry};
+  \item produce their \texttt{.olean};
+  \item print exactly the expected, ordered, fully qualified \texttt{\#print axioms} reports, each using only the three standard axioms: 108 for library and audit modules (33 in \lean{AuditLibrary}) and 8 for positive controls. Reports without axioms are permitted and counted. Axiom lists must match the grammar \texttt{name(, name)*} exactly, on one line or wrapped after a comma;
+  \item contain no warning other than the 52 recorded linter warnings of library and audit modules, matched by position, code and full text (positive controls: none).
+  \end{itemize}
+  The \texttt{\#check} output of the statement audits must equal the recorded statements.
+\item \emph{Negative-control modules} must exit with code exactly~1 and produce exactly one error per control (4, 3, 19):
+  \begin{itemize}
+  \item at the recorded line and column, inside the named declaration;
+  \item of the category ``\lean{decide} proved that the proposition \dots\ is false'', with the recorded proposition;
+  \item with no other diagnostic or output.
+  \end{itemize}
+  A non-zero exit code alone never counts as a successful rejection.
+\item \emph{All modules:} Lean~4.36.0 prints informational output without a position prefix. Every unprefixed line must be a recorded \texttt{\#check} line or a well-formed axiom report, and any diagnostic with an \texttt{info} header is rejected.
+\item Unknown module names, empty selections, non-empty output directories and a Lean binary of another version are rejected before Lean runs.
+\end{itemize}
+
+\paragraph{History.}
+\begin{itemize}
+\item The harness of the v1.1.0-rc1 preparation (2026-12-04) attributed errors by declaration name only. Its first run also mis-attributed anonymous controls; that was fixed at the time.
+\item The independent audit then showed that this harness accepted an unrelated error inside a negative control, an incomplete axiom log and an unknown module selection.
+\item The corrected harness of v2.0.0-rc1 rejects all three. Its fresh run passed 29/29 modules (Section~\ref{sec:verification}).
+\item The targeted re-audit found that it still accepted empty axiom-list elements and ignored \texttt{info} diagnostics. Both are rejected in rc2, which has 57 regression tests and 14 real-compiler fixture tests and accepts the genuine logs of all three independent builds unchanged.
+\item The final independent review re-validated the genuine logs of all three builds, re-derived the 52 warning pins independently and found no remaining mandatory correction. v2.0.0 changes no part of the harness or its specification.
+\item Both earlier runs remain recorded in \lean{experiments/public\_build\_report.json}; the new run is in \lean{verification/remediation\_build\_report.json}.
+\end{itemize}
+
+\section{Trusted computing base}\label{app:tcb}
+\textbf{Logical trust.} The following must be correct for the theorem to hold:
+\begin{itemize}
+\item the Lean 4.36.0 kernel, including its native \lean{Nat} arithmetic;
+\item the three standard axioms;
+\item the upstream definitions at the pinned commit;
+\item Mathlib's definitions.
+\end{itemize}
+Nanoda's replay of the modular theorem reduces, but does not remove, reliance on the Lean kernel.
+
+\textbf{Engineering layers.} The pattern ``untrusted proposer, trusted checker'' guarantees only that an untrusted certificate proposer cannot establish a false proposition through a sound, checked bridge. Seven layers must be kept apart:
+\begin{enumerate}
+\item logical soundness of the verified checker theorems;
+\item correctness of the executable certificate representation;
+\item correctness of statement selection;
+\item correctness of artifact assembly;
+\item correctness of log interpretation;
+\item completeness of verification coverage;
+\item integrity of reported results.
+\end{enumerate}
+Errors in the generators, the extracted data, the proposers or the certificate digits (layer~2) can only make a kernel-evaluated check fail. Errors in layers 3--7 are not excluded by any theorem:
+\begin{itemize}
+\item an assembler could select or weaken the wrong statement;
+\item a build harness could omit a step;
+\item a log parser could report success wrongly, as the original harness did.
+\end{itemize}
+These layers are guarded by engineering controls: separate statement elaboration and \texttt{\#check} pinning, recorded hashes, the expected-results specification with its regression tests, and independent audit. Their failure could mislead a reader without making the theorem false. See \lean{docs/TRUSTED\_BASE.md}.
+
+\section{Glossary}
+\begin{description}
+\item[default set] one literal per variable, fixed in advance.
+\item[direct falsification] all literals of a clause falsified by the current set.
+\item[core] a set of default literals at which the default strategy must deviate.
+\item[escape root] a core with one literal flipped.
+\item[$\Sem$] the inherited coverage invariant of a clause prefix and remaining variables.
+\item[table entry] a stored shared state of the coverage DAG.
+\item[inline node] a state reconstructed from its parent by an edge symmetry.
+\end{description}
+
+\end{document}

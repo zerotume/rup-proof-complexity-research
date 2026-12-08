@@ -1,0 +1,318 @@
+{
+ "time_utc": "2026-12-05T18:36:20+00:00",
+ "python": "3.14.6",
+ "lean_fixture_tests_enabled": true,
+ "suites": [
+  {
+   "module": "test_harness",
+   "tests": 45,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "seconds": 1.09,
+   "results": [
+    {
+     "test": "AxiomReports.test_complete_reports_accepted",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_duplicate_report",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_errors_or_nonzero_exit_in_library",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_expected_check_output",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_forbidden_axiom",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_malformed_payload",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_native_decide_axiom_rejected",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_no_axiom_report_permitted_and_counted",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_no_axiom_report_rejected_if_policy_forbids",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_positive_control_module",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_truncated_last_line",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_truncated_log_one_of_three",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_unexpected_report",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_wrapped_axiom_list",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_wrong_association_order",
+     "outcome": "passed"
+    },
+    {
+     "test": "FreshOutput.test_explicit_lean_version_checked",
+     "outcome": "passed"
+    },
+    {
+     "test": "FreshOutput.test_non_empty_out_refused",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_changed_missing_unlisted",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_clean",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_crlf_manifest",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_duplicate",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_generated_dirs_separate",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_malformed",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_path_escape",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_diagnostic_from_other_file",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_duplicate_diagnostic",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_exit_code_alone_is_not_enough",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_intended_false_decide_rejections_accepted",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_missing_expected_diagnostic",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_missing_import",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_source_changed_location_moves",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_syntax_error",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_unexpected_additional_diagnostic",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_unexpected_warning",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_unknown_identifier_elsewhere_in_negative_declaration",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_unrelated_unknown_identifier_inside_negative",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_wrong_proposition",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_command_line",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_default_selection",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_duplicates",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_empty_effective_selection",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_mixed_valid_and_invalid",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_spec_matches_module_table",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_unknown",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_valid_individual",
+     "outcome": "passed"
+    }
+   ]
+  },
+  {
+   "module": "test_lean_fixtures",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "seconds": 30.32,
+   "results": [
+    {
+     "test": "RealLean.test_duplicate_diagnostics",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_intended_false_decide",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_missing_diagnostic",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_missing_import",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_positive_control_missing_report",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_positive_control_with_sorry",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_positive_controls",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_syntax_error",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_unexpected_additional_diagnostic",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_unrelated_unknown_identifier",
+     "outcome": "passed"
+    }
+   ]
+  }
+ ],
+ "original_vs_corrected_checker": {
+  "negative_controls": {
+   "intended_false_decide": {
+    "original_accepts": true,
+    "corrected_accepts": true
+   },
+   "unrelated_unknown_identifier": {
+    "original_accepts": true,
+    "corrected_accepts": false
+   },
+   "syntax_error_extra": {
+    "original_accepts": false,
+    "corrected_accepts": false
+   },
+   "wrong_proposition": {
+    "original_accepts": true,
+    "corrected_accepts": false
+   },
+   "missing_diagnostic": {
+    "original_accepts": false,
+    "corrected_accepts": false
+   },
+   "duplicate_diagnostic": {
+    "original_accepts": false,
+    "corrected_accepts": false
+   }
+  },
+  "axiom_reports": {
+   "complete": {
+    "original_accepts": true,
+    "corrected_accepts": true
+   },
+   "truncated_1_of_3": {
+    "original_accepts": true,
+    "corrected_accepts": false
+   },
+   "malformed_payload": {
+    "original_accepts": true,
+    "corrected_accepts": false
+   },
+   "wrong_order": {
+    "original_accepts": true,
+    "corrected_accepts": false
+   },
+   "duplicate": {
+    "original_accepts": true,
+    "corrected_accepts": false
+   }
+  }
+ },
+ "end_to_end_adversarial": [
+  {
+   "case": "ControlsBase.neg2 body replaced by `exact missing_name` (scratch copy; expectation hash updated, expectation unchanged)",
+   "compiler_exit": 1,
+   "errors": 4,
+   "original_checker_would_accept": true,
+   "corrected_result": "control_mismatch",
+   "problems": [
+    "unexpected error at 11:57: Unknown identifier `missing_name`",
+    "neg2: expected rejection diagnostic missing"
+   ]
+  },
+  {
+   "case": "AuditLibrary log truncated to its first report (tools/check_logs.py on a copy of the fresh build logs)",
+   "original_checker_would_accept": true,
+   "corrected_result": "FAIL",
+   "problems": [
+    "missing axiom reports (32)"
+   ]
+  }
+ ]
+}

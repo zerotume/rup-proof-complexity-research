@@ -1,0 +1,81 @@
+{
+ "record": "Current upstream status of the submitted artifact (L-pcx-726); dated observation, added in v2.0.0. Earlier observations (upstream_status_2026-12-06.json, 05:56 UTC; audit_upstream_status.json, 2026-12-04 03:28 UTC, historical) are preserved unchanged.",
+ "observer": "Claude (author system), read-only GitHub REST API and public task-status endpoint",
+ "observed_utc": {
+  "pull_request": "2026-12-06T23:58:26Z",
+  "issue_comments": "2026-12-06T23:58:27Z",
+  "workflow_run": "2026-12-06T23:58:28Z",
+  "commit_checks_and_statuses": "2026-12-06T23:58:29Z",
+  "task_status_endpoint": "2026-12-06T23:58:30Z"
+ },
+ "pull_request": {
+  "repository": "open-goat/pequalnp-proofs",
+  "number": 164821,
+  "url": "https://github.com/open-goat/pequalnp-proofs/pull/164821",
+  "state": "open",
+  "merged": false,
+  "merged_at": null,
+  "closed_at": null,
+  "head_sha": "dd95cb6ad02ebb38191952e1fee5c760b727a548",
+  "created_at": "2026-12-03T22:03:22Z"
+ },
+ "checker_verdict": {
+  "comment_url": "https://github.com/open-goat/pequalnp-proofs/pull/164821#issuecomment-7410133557",
+  "created_at": "2026-12-04T11:27:57Z",
+  "author": "pequalnp-lander-20[bot]",
+  "author_type": "Bot",
+  "github_app": {
+   "slug": "pequalnp-lander-20",
+   "owner": "open-goat"
+  },
+  "verdict_line": "ACCEPTED (checker exit 0)",
+  "checked_commit_prefix": "dd95cb6ad0",
+  "issue_comments_on_pr": 1
+ },
+ "workflow_run": {
+  "id": 47214188423,
+  "name": "authoritative",
+  "event": "workflow_dispatch",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/open-goat/pequalnp-proofs/actions/runs/47214188423",
+  "head_sha_note": "workflow run context (base repository), not the submitted PR head; the bot comment binds the verdict to commit dd95cb6ad0"
+ },
+ "commit_check_runs": 0,
+ "commit_statuses": 0,
+ "task_status_endpoint": {
+  "url": "https://pequalnp-desk.pequalnp.workers.dev/desk/row?gap=L-pcx-726",
+  "updated_at": "2026-12-06T23:09:52.405Z",
+  "L-pcx-726_in_checked": [
+   {
+    "id": "L-pcx-726",
+    "file": "lean/PEqualNP/Outside/L_pcx_726.lean"
+   }
+  ],
+  "open_gaps": 0
+ },
+ "default_branch_file_at_unit_path": {
+  "path": "lean/PEqualNP/Outside/L_pcx_726.lean",
+  "branch": "main",
+  "observed_utc": "2026-12-07T01:53:02Z",
+  "present": true,
+  "bytes": 36489,
+  "sha256": "afc00bb189e7a275de697a5e17dcbb4a5036520ad582f42ed81d85a9bbb19b08",
+  "git_blob": "a738b434aa4c4d9acb9ebad4f2231a9fd8745155",
+  "landed_by_commit": "78434b36460c92d55619d77050efeeed1d5991e6",
+  "commit_date": "2026-12-05T09:44:50Z",
+  "commit_title": "Land 300 proofs (record-first archive)",
+  "identical_to_this_submission": false,
+  "note": "A different file, for the same unit, occupies the unit path on the default branch. This submission (SHA-256 5d320dfb..., 240,440 bytes; pull request #164821) is not merged. The checked task status therefore does not by itself identify which file it records. The content of the other file is not used, evaluated or relied on by this release."
+ },
+ "interpretation": {
+  "authoritative_checker_acceptance": "confirmed for the submitted commit dd95cb6a (official bot comment, 2026-12-04 11:27:57 UTC; workflow completed/success)",
+  "task_status": "L-pcx-726 listed as checked, not as an open gap; the default branch holds a different file at the unit path (landed 2026-12-05), so the status does not by itself indicate that this submission was recorded",
+  "pull_request_merger": "not merged at the observation time; a different file was landed at the unit path",
+  "contribution_credit_registration": "not confirmed; the endpoint lists no contributor identity, award or credit record",
+  "human_peer_review": "none; checker acceptance is a mechanical verdict on the submitted Lean file",
+  "mathematical_novelty": "not established by acceptance",
+  "scope": "acceptance concerns the submitted single file and its posted statement, not this research release, its prose, its generic results, proposed generalisations or any library proposal"
+ },
+ "consistency": "unchanged since the observation of 2026-12-06 05:56 UTC (author system) and the independent re-audit observation of 04:54-05:07 UTC (Codex)"
+}

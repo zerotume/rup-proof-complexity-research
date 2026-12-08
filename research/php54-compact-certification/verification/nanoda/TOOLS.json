@@ -1,0 +1,12 @@
+{
+ "lean.exe": "f567cc855e5f8006f65076bc813711d581edbae54f1d1d138462e7114351b532",
+ "leanexport.exe": "9e5cbe27d714a7c16dc3e35881a6a66c871ec4339c1bb15f640f8998aa0ddcc5",
+ "nanoda_bin.exe": "a76bed8bc1091842ea7f85996464687ca3945edc6f8194237bf6963503d2d31b",
+ "binary_version_strings": [
+  "nanoda_bin 0.4.17\n\nA type checker for the Lean 4 programming language and theorem prov"
+ ],
+ "lean_version": "4.36.0",
+ "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "export_format": "3.1.0",
+ "note": "binaries shipped with the Lean 4.36.0 toolchain; not rebuilt from source"
+}

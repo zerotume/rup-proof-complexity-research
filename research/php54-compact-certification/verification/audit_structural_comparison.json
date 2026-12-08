@@ -1,0 +1,18 @@
+{
+ "candidate_sha256": "e801626523f6de31ff62e562f82f9dc713bc5177f455e9119a1452a747bce6e7",
+ "modular_sha256": "3a6bb5fe0392681ae161fb507a8d1ceb8526e69e41b5eb0d3eb6beedeeb9c85f",
+ "candidate_rows": 441,
+ "modular_rows": 447,
+ "common_names": 440,
+ "identical": 435,
+ "different": [
+  "PEqualNP.Outside.L_pcx_726.originals",
+  "PEqualNP.Outside.L_pcx_726.originals.eq_1",
+  "PEqualNP.Outside.L_pcx_726.reps",
+  "PEqualNP.Outside.L_pcx_726.sym54",
+  "PEqualNP.Outside.L_pcx_726.sym54.eq_1"
+ ],
+ "candidate_only": [
+  "PEqualNP.Search.negLit.eq_1"
+ ]
+}

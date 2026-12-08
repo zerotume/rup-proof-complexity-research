@@ -1,0 +1,197 @@
+{
+ "candidate_bytes": 19028844,
+ "by_kind": {
+  "proof: robustness DAG node": {
+   "bytes": 10551483,
+   "pct": 55.45,
+   "count": 2042
+  },
+  "data: assumption/witness Finset": {
+   "bytes": 4269964,
+   "pct": 22.44,
+   "count": 22358
+  },
+  "proof: coverage Sem node": {
+   "bytes": 2278744,
+   "pct": 11.98,
+   "count": 5378
+  },
+  "data: coverage clause/remaining list": {
+   "bytes": 1696447,
+   "pct": 8.92,
+   "count": 10756
+  },
+  "proof: other theorem": {
+   "bytes": 85685,
+   "pct": 0.45,
+   "count": 177
+  },
+  "scaffolding": {
+   "bytes": 71581,
+   "pct": 0.38,
+   "count": 1487
+  },
+  "data: permutation": {
+   "bytes": 35880,
+   "pct": 0.19,
+   "count": 144
+  },
+  "definition: other": {
+   "bytes": 19572,
+   "pct": 0.1,
+   "count": 96
+  },
+  "proof: base Good witness check": {
+   "bytes": 15622,
+   "pct": 0.08,
+   "count": 108
+  },
+  "other": {
+   "bytes": 3867,
+   "pct": 0.02,
+   "count": 30
+  }
+ },
+ "by_module_family": {
+  "KernelDominance#Node#": {
+   "bytes": 13984079,
+   "pct": 73.49
+  },
+  "KernelCoverageNode#": {
+   "bytes": 3988114,
+   "pct": 20.96
+  },
+  "KernelLearned#Node#": {
+   "bytes": 435784,
+   "pct": 2.29
+  },
+  "KernelLearned#Data": {
+   "bytes": 199444,
+   "pct": 1.05
+  },
+  "KernelBaseNode#": {
+   "bytes": 163987,
+   "pct": 0.86
+  },
+  "KernelBaseData": {
+   "bytes": 79223,
+   "pct": 0.42
+  },
+  "StateModel": {
+   "bytes": 37412,
+   "pct": 0.2
+  },
+  "KernelCoverageData": {
+   "bytes": 36866,
+   "pct": 0.19
+  },
+  "SourceRobustness": {
+   "bytes": 23497,
+   "pct": 0.12
+  },
+  "KernelPoolGood#": {
+   "bytes": 15287,
+   "pct": 0.08
+  },
+  "KernelPoolExtra#": {
+   "bytes": 10233,
+   "pct": 0.05
+  },
+  "KernelBaseGood#": {
+   "bytes": 8124,
+   "pct": 0.04
+  },
+  "CatalogCoverage": {
+   "bytes": 5108,
+   "pct": 0.03
+  },
+  "CoverageSemantics": {
+   "bytes": 4120,
+   "pct": 0.02
+  },
+  "AuditReduction": {
+   "bytes": 3814,
+   "pct": 0.02
+  },
+  "KernelDominance#Certified": {
+   "bytes": 3797,
+   "pct": 0.02
+  },
+  "KernelDominance#Data": {
+   "bytes": 3732,
+   "pct": 0.02
+  },
+  "CatalogRenaming": {
+   "bytes": 3340,
+   "pct": 0.02
+  },
+  "KernelUP": {
+   "bytes": 2978,
+   "pct": 0.02
+  },
+  "StableReuse": {
+   "bytes": 2954,
+   "pct": 0.02
+  },
+  "KernelSupport": {
+   "bytes": 2871,
+   "pct": 0.02
+  },
+  "CertifiedEightReduction": {
+   "bytes": 2811,
+   "pct": 0.01
+  },
+  "OrbitCatalog": {
+   "bytes": 2282,
+   "pct": 0.01
+  },
+  "LearnedCertificate": {
+   "bytes": 1866,
+   "pct": 0.01
+  },
+  "CertifiedEight": {
+   "bytes": 1660,
+   "pct": 0.01
+  }
+ },
+ "overlapping_token_overheads": {
+  "set_option ... in lines": {
+   "bytes": 2737352,
+   "pct": 14.39
+  },
+  "\"(by decide +kernel)\" text": {
+   "bytes": 2987883,
+   "pct": 15.7
+  },
+  "literal tuples ((p,h),b)": {
+   "bytes": 2935839,
+   "pct": 15.43
+  },
+  "type ascriptions Finset/Set (Literal (Fin 5 \u00d7 Fin 4))": {
+   "bytes": 857124,
+   "pct": 4.5
+  },
+  "RobS (insert first (PHP 5 4)) heads": {
+   "bytes": 114318,
+   "pct": 0.6
+  },
+  "qualified RUPResearch.KernelBase. refs": {
+   "bytes": 537165,
+   "pct": 2.82
+  },
+  "leading indentation": {
+   "bytes": 137895,
+   "pct": 0.72
+  },
+  "branch_weaken calls (whole line)": {
+   "bytes": 9476103,
+   "pct": 49.8
+  }
+ },
+ "counts": {
+  "decide_kernel": 161489,
+  "robustness_dag_nodes": 2042,
+  "coverage_sem_nodes": 5378,
+  "branch_lines": 39607
+ }
+}

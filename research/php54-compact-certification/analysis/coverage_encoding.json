@@ -1,0 +1,34 @@
+{
+ "nodes": 5378,
+ "kinds": {
+  "leaf": 285,
+  "subhit": 1873,
+  "split": 2411,
+  "redundant": 809
+ },
+ "all_split_have_3_children": true,
+ "children_before_parent": true,
+ "distinct_perm_pairs_used": 726,
+ "perm_defs_in_release": 144,
+ "subhit_distinct_members": 11,
+ "max_clause_size": 11,
+ "redundant_trace_steps_total": 2701,
+ "redundant_trace_steps_max": 9,
+ "field_bits": {
+  "node": 13,
+  "perm": 12,
+  "state": 60,
+  "rep": 4
+ },
+ "bits_per_kind": {
+  "split": 142,
+  "subhit": 78,
+  "redundant_no_trace": 68,
+  "leaf": 62
+ },
+ "total_bits_without_traces": 561138,
+ "total_bits_with_traces": 593550,
+ "decimal_digits_without_traces": 168920,
+ "decimal_digits_with_traces": 178677,
+ "released_coverage_source_bytes": 2936990
+}

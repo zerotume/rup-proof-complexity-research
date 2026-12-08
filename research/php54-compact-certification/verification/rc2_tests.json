@@ -1,0 +1,528 @@
+{
+ "time_utc": "2026-12-06T20:56:32+00:00",
+ "candidate": "v2.0.0-rc2",
+ "python": "3.14.6",
+ "lean_fixture_tests_enabled": true,
+ "suites": [
+  {
+   "module": "test_harness",
+   "tests": 57,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "seconds": 1.68,
+   "results": [
+    {
+     "test": "AxiomReports.test_complete_reports_accepted",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_duplicate_report",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_errors_or_nonzero_exit_in_library",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_expected_check_output",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_forbidden_axiom",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_malformed_payload",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_native_decide_axiom_rejected",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_no_axiom_report_permitted_and_counted",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_no_axiom_report_rejected_if_policy_forbids",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_positive_control_module",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_truncated_last_line",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_truncated_log_one_of_three",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_unexpected_report",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_wrapped_axiom_list",
+     "outcome": "passed"
+    },
+    {
+     "test": "AxiomReports.test_wrong_association_order",
+     "outcome": "passed"
+    },
+    {
+     "test": "FreshOutput.test_explicit_lean_version_checked",
+     "outcome": "passed"
+    },
+    {
+     "test": "FreshOutput.test_non_empty_out_refused",
+     "outcome": "passed"
+    },
+    {
+     "test": "InformationalDiagnostics.test_info_header_rejected_in_every_kind",
+     "outcome": "passed"
+    },
+    {
+     "test": "InformationalDiagnostics.test_legitimate_informational_output_accepted",
+     "outcome": "passed"
+    },
+    {
+     "test": "InformationalDiagnostics.test_output_hidden_in_warning_continuation_rejected",
+     "outcome": "passed"
+    },
+    {
+     "test": "InformationalDiagnostics.test_pinned_warnings_accepted",
+     "outcome": "passed"
+    },
+    {
+     "test": "InformationalDiagnostics.test_unexpected_missing_changed_or_reordered_warnings",
+     "outcome": "passed"
+    },
+    {
+     "test": "InformationalDiagnostics.test_unprefixed_output_in_negative_control",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_changed_missing_unlisted",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_clean",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_crlf_manifest",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_duplicate",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_generated_dirs_separate",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_malformed",
+     "outcome": "passed"
+    },
+    {
+     "test": "Manifest.test_path_escape",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_diagnostic_from_other_file",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_duplicate_diagnostic",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_exit_code_alone_is_not_enough",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_intended_false_decide_rejections_accepted",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_missing_expected_diagnostic",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_missing_import",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_source_changed_location_moves",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_syntax_error",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_unexpected_additional_diagnostic",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_unexpected_warning",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_unknown_identifier_elsewhere_in_negative_declaration",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_unrelated_unknown_identifier_inside_negative",
+     "outcome": "passed"
+    },
+    {
+     "test": "NegativeControls.test_wrong_proposition",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_command_line",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_default_selection",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_duplicates",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_empty_effective_selection",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_mixed_valid_and_invalid",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_spec_matches_module_table",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_unknown",
+     "outcome": "passed"
+    },
+    {
+     "test": "Selection.test_valid_individual",
+     "outcome": "passed"
+    },
+    {
+     "test": "StrictAxiomLists.test_grammar_unit",
+     "outcome": "passed"
+    },
+    {
+     "test": "StrictAxiomLists.test_legitimate_lists_still_accepted",
+     "outcome": "passed"
+    },
+    {
+     "test": "StrictAxiomLists.test_malformed_delimiters",
+     "outcome": "passed"
+    },
+    {
+     "test": "StrictAxiomLists.test_malformed_multiline_lists",
+     "outcome": "passed"
+    },
+    {
+     "test": "StrictAxiomLists.test_single_line_malformed_lists",
+     "outcome": "passed"
+    },
+    {
+     "test": "StrictAxiomLists.test_unterminated_multiline_list_at_end_of_log",
+     "outcome": "passed"
+    }
+   ]
+  },
+  {
+   "module": "test_lean_fixtures",
+   "tests": 14,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "seconds": 17.74,
+   "results": [
+    {
+     "test": "RealLean.test_duplicate_diagnostics",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_genuine_check_output_accepted_when_pinned",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_genuine_wrapped_axiom_list",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_intended_false_decide",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_missing_diagnostic",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_missing_import",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_output_after_tolerated_warning",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_positive_control_missing_report",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_positive_control_with_sorry",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_positive_controls",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_syntax_error",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_unexpected_additional_diagnostic",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_unexpected_eval_output_in_negative_control",
+     "outcome": "passed"
+    },
+    {
+     "test": "RealLean.test_unrelated_unknown_identifier",
+     "outcome": "passed"
+    }
+   ]
+  }
+ ],
+ "genuine_log_replay": [
+  {
+   "build": "codex_audit_fresh_build (2026-12-04, 26 modules)",
+   "exit_code": 0,
+   "modules_checked": 26,
+   "modules_failed": 0,
+   "total_line": "TOTAL {\"axiom_reports\": 108, \"negatives_verified\": 26} problems in 0 module(s)",
+   "absent_modules": "not present in this build: ['ControlsBasePositive', 'ControlsCatPositive', 'ControlsCovPositive']"
+  },
+  {
+   "build": "claude_rc1_fresh_build (2026-12-05, 29 modules)",
+   "exit_code": 0,
+   "modules_checked": 29,
+   "modules_failed": 0,
+   "total_line": "TOTAL {\"axiom_reports\": 116, \"negatives_verified\": 26} problems in 0 module(s)",
+   "absent_modules": null
+  },
+  {
+   "build": "codex_reaudit_selective_control_build (2026-12-06, 6 modules)",
+   "exit_code": 0,
+   "modules_checked": 6,
+   "modules_failed": 0,
+   "total_line": "TOTAL {\"axiom_reports\": 8, \"negatives_verified\": 26} problems in 0 module(s)",
+   "absent_modules": "not present in this build: ['SourceRobustness', 'StateModel', 'CatalogCoverage', 'CatalogRenaming', 'CoverageSemantics', 'OrbitCatalog', 'AuditReduction', 'RobDefs', 'RCores', 'MaskGeneric', 'MaskCores', 'CovGeneric', 'PHPFast', 'PHPCat', 'PHPBase', 'PHPCatMain', 'CovPHP', 'CovMain', 'Final', 'AuditBase', 'AuditCat', 'AuditCov', 'AuditLibrary']"
+  }
+ ],
+ "rc1_vs_rc2_checker": {
+  "summary": {
+   "genuine_logs": 61,
+   "genuine_all_accepted": {
+    "rc1": true,
+    "rc2": true
+   },
+   "adversarial_cases": 16,
+   "accepted_by_rc1": [
+    "N02_body_' propext'",
+    "N02_body_''",
+    "N02_body_',,'",
+    "N02_body_',\\n propext'",
+    "N02_body_',propext'",
+    "N02_body_'propext, , Quot.sound'",
+    "N02_body_'propext,'",
+    "N02_body_'propext,, Quot.sound'",
+    "N02_body_'propext,\\n ,\\n Quot.sound'",
+    "N02_reaudit_empty_elements_[,]",
+    "N03_extra_warning_in_library",
+    "N03_info_header_in_library",
+    "N03_reaudit_info_header_appended",
+    "N03_unprefixed_output_after_tolerated_warning"
+   ],
+   "accepted_by_rc2": []
+  },
+  "adversarial": {
+   "N02_reaudit_empty_elements_[,]": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: [,]\""
+    }
+   },
+   "N02_body_',,'": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: [,,]\""
+    }
+   },
+   "N02_body_',propext'": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: [,propext]\""
+    }
+   },
+   "N02_body_'propext,'": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: [propext,]\""
+    }
+   },
+   "N02_body_'propext,, Quot.sound'": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: [propext,, Quot.sound]\""
+    }
+   },
+   "N02_body_'propext, , Quot.sound'": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: [propext, , Quot.sound]\""
+    }
+   },
+   "N02_body_''": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: []\""
+    }
+   },
+   "N02_body_' propext'": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: [ propext]\""
+    }
+   },
+   "N02_body_'propext; Quot.sound'": {
+    "rc1": {
+     "accepted": false,
+     "first_problem": "PEqualNP.Outside.L_pcx_726.rob_of_defaults uses non-whitelisted axioms ['propext; Quot.sound']"
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: [propext; Quot.sound]\""
+    }
+   },
+   "N02_body_'propext,\\n ,\\n Quot.sound'": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: [propext,\""
+    }
+   },
+   "N02_body_',\\n propext'": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: [,\""
+    }
+   },
+   "N02_body_'propext\\n Quot.sound'": {
+    "rc1": {
+     "accepted": false,
+     "first_problem": "PEqualNP.Outside.L_pcx_726.rob_of_defaults uses non-whitelisted axioms ['propext Quot.sound']"
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "malformed or truncated axiom report: \"'PEqualNP.Outside.L_pcx_726.rob_of_defaults' depends on axioms: [propext\""
+    }
+   },
+   "N03_reaudit_info_header_appended": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "1 unexpected info diagnostics: 1:0 unexpected informational output"
+    }
+   },
+   "N03_unprefixed_output_after_tolerated_warning": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "unexpected warning at 17:28: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead Hint: Replace the deprecated name: S̵e̵t̵.̵m̵e̵m"
+    }
+   },
+   "N03_extra_warning_in_library": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "unexpected warning at 99:0: unused variable `h`"
+    }
+   },
+   "N03_info_header_in_library": {
+    "rc1": {
+     "accepted": true,
+     "first_problem": null
+    },
+    "rc2": {
+     "accepted": false,
+     "first_problem": "1 unexpected info diagnostics: 1:0 x"
+    }
+   }
+  }
+ },
+ "note": "rc2 record (re-audit findings N02/N03). Genuine logs are those of three independent builds; adversarial inputs are variants of them. The rc1 record remediation_tests.json is unchanged."
+}

@@ -1,0 +1,99 @@
+{
+ "controls": [
+  {
+   "run": "pilot-nanoda",
+   "kind": "nanoda-control",
+   "command": [
+    "nanoda_bin.exe",
+    "pilot.json"
+   ],
+   "exit": 0,
+   "seconds": 0.152,
+   "peak_bytes": 1605632,
+   "cap_seconds": 30,
+   "cap_mib": 1000,
+   "stdout_sha256": "ff6975505ab535eee63f6703795385ce26d9aa2ffb539748445e131e8b4c47f9",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "counted_as_evidence": true,
+   "meaning": "pilot: three simple theorems accepted",
+   "stderr_first_line": "",
+   "stdout_last_line": "Checked 45 declarations with no errors"
+  },
+  {
+   "run": "nanoda-valid-reordered",
+   "kind": "nanoda-control",
+   "command": [
+    "nanoda_bin.exe",
+    "valid-reordered.json"
+   ],
+   "exit": 0,
+   "seconds": 0.107,
+   "peak_bytes": 1622016,
+   "cap_seconds": 30,
+   "cap_mib": 1000,
+   "stdout_sha256": "ff6975505ab535eee63f6703795385ce26d9aa2ffb539748445e131e8b4c47f9",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "counted_as_evidence": true,
+   "meaning": "valid pilot theorem moved to the end: still accepted",
+   "stderr_first_line": "",
+   "stdout_last_line": "Checked 45 declarations with no errors"
+  },
+  {
+   "run": "nanoda-wrong-proof",
+   "kind": "nanoda-control",
+   "command": [
+    "nanoda_bin.exe",
+    "wrong-proof.json"
+   ],
+   "exit": 101,
+   "seconds": 0.105,
+   "peak_bytes": 1572864,
+   "cap_seconds": 30,
+   "cap_mib": 1000,
+   "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr_sha256": "1daf46121dbf41cb4a088ba07f8e28fb07657e7c0fd7e4ee258190afe7e76c24",
+   "counted_as_evidence": true,
+   "meaning": "well-formed export, theorem type changed True->False keeping True.intro: rejected at definitional-equality checking",
+   "stderr_first_line": "thread 'main' (5256) panicked at src\\tc.rs:955:71:",
+   "stdout_last_line": ""
+  },
+  {
+   "run": "nanoda-unapproved-axiom",
+   "kind": "nanoda-control",
+   "command": [
+    "nanoda_bin.exe",
+    "unapproved-axiom.json"
+   ],
+   "exit": 1,
+   "seconds": 0.107,
+   "peak_bytes": 1601536,
+   "cap_seconds": 30,
+   "cap_mib": 1000,
+   "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr_sha256": "a624dc7d0678e3389ace4fe9e25b044a87a27584f86ed582c1a82d0e3aecb89f",
+   "counted_as_evidence": false,
+   "meaning": "FIRST ATTEMPT, MALFORMED: export lacked the isUnsafe field and failed parsing; NOT counted as axiom-policy evidence",
+   "stderr_first_line": "Error: missing field `isUnsafe` at line 1 column 46",
+   "stdout_last_line": ""
+  },
+  {
+   "run": "nanoda-unapproved-axiom-v2",
+   "kind": "nanoda-control",
+   "command": [
+    "nanoda_bin.exe",
+    "unapproved-axiom-v2.json"
+   ],
+   "exit": 1,
+   "seconds": 0.107,
+   "peak_bytes": 1613824,
+   "cap_seconds": 30,
+   "cap_mib": 1000,
+   "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stderr_sha256": "608babfae9beaa562cdff17cc28f74ee652b1c16b6f824ef6827ac4a82ed37a6",
+   "counted_as_evidence": true,
+   "meaning": "corrected control: rejected for unpermitted axiom \"auditPilot\"",
+   "stderr_first_line": "Error: export file declares unpermitted axiom \"auditPilot\"",
+   "stdout_last_line": ""
+  }
+ ]
+}

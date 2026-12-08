@@ -1,0 +1,144 @@
+{
+ "note": "sanitised run records of the independent audit (Codex, 2026-12-04 UTC); command paths reduced to file names; exports not distributed",
+ "runs": [
+  {
+   "run": "export-rcores",
+   "kind": "leanexport",
+   "command": [
+    "leanexport.exe",
+    "RCores",
+    "--",
+    "PEqualNP.Outside.L_pcx_726.rob_forced",
+    "PEqualNP.Outside.L_pcx_726.forced_of_direct",
+    "PEqualNP.Outside.L_pcx_726.rob_defaults_direct",
+    "PEqualNP.Outside.L_pcx_726.rob_cores",
+    "PEqualNP.Outside.L_pcx_726.rob_cores_root"
+   ],
+   "exit": 0,
+   "seconds": 4.13,
+   "peak_bytes": 1780391936,
+   "cap_seconds": 120,
+   "cap_mib": 3000,
+   "stdout_sha256": "856146bac8085a2f75fcc1e8e1e4526e4359b844936eb1ddaca90bb35398ea7e",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "run": "nanoda-rcores",
+   "kind": "nanoda",
+   "command": [
+    "nanoda_bin.exe",
+    "rcores.json"
+   ],
+   "exit": 0,
+   "seconds": 1.114,
+   "peak_bytes": 28999680,
+   "cap_seconds": 180,
+   "cap_mib": 3500,
+   "stdout_sha256": "bce9e583748a8e1ea27539605c9d793b788598ae03d03f74c076d82da9a3b1a4",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "run": "export-masks",
+   "kind": "leanexport",
+   "command": [
+    "leanexport.exe",
+    "MaskCores",
+    "--",
+    "PEqualNP.Outside.L_pcx_726.main_of_covered",
+    "PEqualNP.Outside.L_pcx_726.esc_of_covered",
+    "PEqualNP.Outside.L_pcx_726.escAll_sound"
+   ],
+   "exit": 0,
+   "seconds": 3.428,
+   "peak_bytes": 1770803200,
+   "cap_seconds": 120,
+   "cap_mib": 3000,
+   "stdout_sha256": "8f1e9026818ef168b5efd2708e7e15e57d6dd895f009abd379fb642c4adafb27",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "run": "nanoda-masks",
+   "kind": "nanoda",
+   "command": [
+    "nanoda_bin.exe",
+    "masks.json"
+   ],
+   "exit": 0,
+   "seconds": 0.609,
+   "peak_bytes": 18149376,
+   "cap_seconds": 180,
+   "cap_mib": 3500,
+   "stdout_sha256": "e1880ed41eb0d88941548425879e68d2fd7b643d20ecd8e59e1232e4ac00c137",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "run": "export-checkers",
+   "kind": "leanexport",
+   "command": [
+    "leanexport.exe",
+    "CovGeneric",
+    "--",
+    "PEqualNP.Outside.L_pcx_726.stepU_sound",
+    "PEqualNP.Outside.L_pcx_726.runTr_sound",
+    "PEqualNP.Outside.L_pcx_726.chk_sound",
+    "PEqualNP.Outside.L_pcx_726.seg_sound",
+    "PEqualNP.Outside.L_pcx_726.cov_catalog"
+   ],
+   "exit": 0,
+   "seconds": 3.73,
+   "peak_bytes": 1783164928,
+   "cap_seconds": 120,
+   "cap_mib": 3000,
+   "stdout_sha256": "2b3bf512ecee5590b63b49ae85644307993ea1626d834237847468e38ab4f5f7",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "run": "nanoda-checkers",
+   "kind": "nanoda",
+   "command": [
+    "nanoda_bin.exe",
+    "checkers.json"
+   ],
+   "exit": 0,
+   "seconds": 1.014,
+   "peak_bytes": 28979200,
+   "cap_seconds": 180,
+   "cap_mib": 3500,
+   "stdout_sha256": "6a8cf48820e2198b75ada7ee081bb0ee72b9a6f7904b6704c88522b2e5e95e5b",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "run": "export-php",
+   "kind": "leanexport",
+   "command": [
+    "leanexport.exe",
+    "Final",
+    "--",
+    "PEqualNP.Outside.L_pcx_726.php54_rob5_base_compact",
+    "PEqualNP.Outside.L_pcx_726.php54_ge8_compact"
+   ],
+   "exit": 0,
+   "seconds": 4.332,
+   "peak_bytes": 1805524992,
+   "cap_seconds": 120,
+   "cap_mib": 3000,
+   "stdout_sha256": "4b8732bd2fb8359ff90af8c1b4ee9a2e6e2a559b1918572397aafab93c913686",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "run": "nanoda-php",
+   "kind": "nanoda",
+   "command": [
+    "nanoda_bin.exe",
+    "php.json"
+   ],
+   "exit": 0,
+   "seconds": 127.418,
+   "peak_bytes": 433467392,
+   "cap_seconds": 300,
+   "cap_mib": 3500,
+   "stdout_sha256": "5ec9100fbaff803ef2de514a41f14071adced5937cbdf5b8518f9592a493a392",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ ]
+}
